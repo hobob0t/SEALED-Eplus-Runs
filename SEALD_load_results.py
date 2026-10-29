@@ -1,0 +1,43 @@
+import os
+import re
+from html import unescape
+import pandas as pd
+from pathlib import Path
+
+
+def make_label(path):
+    p = Path(path)
+    run_dir = p.parent                       # LRMF-Garden-Prototype_EX_pre-1975_14
+    scenario = run_dir.parent.name           # "Seal and Insul"
+    prototype = run_dir.parent.parent.name   # "GardenStyle"
+    m = re.search(r'_(?:EX|NC)_(.+)$', run_dir.name)
+    run = m.group(1) if m else run_dir.name
+    return f"{prototype} {scenario} {run}"
+
+# search all subfolders recursively for eplusout.csv files and return a list of their paths
+def get_all_result_files():
+    result_files = []
+    for root, dirs, files in os.walk("."):
+        for file in files:
+            if file.endswith("eplusout.csv"):
+                result_files.append(os.path.join(root, file))
+
+    # for each result file path, generate key value pairs where the key is
+    # a human readable name that we can use for plot labels later
+    result_file_info = []
+    for result_file in result_files:
+        label = make_label(result_file)
+        result_file_info.append((label, result_file))
+    return result_file_info
+
+def load_data_from_csv(label, file_path):
+    path = Path(file_path)
+    df = pd.read_csv(path)
+    df["label"] = label
+    return df
+
+
+if __name__ == "__main__":
+    result_file_info = get_all_result_files()
+    df = pd.DataFrame(result_file_info,columns=["label", "path"])
+

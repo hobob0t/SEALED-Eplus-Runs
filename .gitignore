@@ -1,0 +1,16 @@
+*.audit
+*.bnd
+*.dxf
+*.eio
+*.eso
+*.end
+*.err
+*.mdd
+*.mtd
+*.rdd
+*.shd
+*.sql
+*eplusssz.csv
+*eplustbl.csv
+*eplustbl.htm
+*epluszsz.csv

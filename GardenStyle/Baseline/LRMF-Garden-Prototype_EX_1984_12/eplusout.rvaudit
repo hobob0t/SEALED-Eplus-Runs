@@ -1,0 +1,13 @@
+ ReadVarsESO
+ processing:C:\Users\Fred\OneDriveUCD\SEALD\Working\LRMF-Garden-Prototype_EX_1984_12\LRMF-Garden-Prototype_EX_1984_12_7fbd26.rvi
+ input file:C:\Users\Fred\OneDriveUCD\SEALD\Working\LRMF-Garden-Prototype_EX_1984_12\eplusout.eso
+ output file:C:\Users\Fred\OneDriveUCD\SEALD\Working\LRMF-Garden-Prototype_EX_1984_12\eplusout.csv
+ getting all vars from:C:\Users\Fred\OneDriveUCD\SEALD\Working\LRMF-Garden-Prototype_EX_1984_12\eplusout.eso
+  number variables requested for output=          17
+ ReadVars Run Time=00hr 00min  1.97sec
+ ReadVarsESO program completed successfully.
+ ReadVarsESO
+ processing:C:\Users\Fred\OneDriveUCD\SEALD\Working\LRMF-Garden-Prototype_EX_1984_12\LRMF-Garden-Prototype_EX_1984_12_7fbd26.mvi
+ Requested ESO file=C:\Users\Fred\OneDriveUCD\SEALD\Working\LRMF-Garden-Prototype_EX_1984_12\eplusout.mtr
+ does not exist.  ReadVarsESO program terminated.
+ ReadVarsESO program terminated.
