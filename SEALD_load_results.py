@@ -36,8 +36,28 @@ def load_data_from_csv(label, file_path):
     df["label"] = label
     return df
 
+def load_and_aggregate_columns(path):
+    df = pd.read_csv(path)
+    column_categories = (
+        "Air System Total Heating Energy",
+        "Air System Total Cooling Energy",
+        "Zone Predicted Sensible Load to Heating Setpoint Heat Transfer Rate",
+        "Infiltration Mass Flow Rate"
+    )
+    for category in column_categories:
+        # first allocate a new column with the category name and fill it with zeros
+        df[category] = 0
+        # then iterate over all columns in the dataframe
+        for col in df.columns:
+            # if the category name is a substring of the column name, sum the values of that column into the new category column
+            if category in col:
+                df[category] += df[col]
+
+    return df[["Date/Time"] + list(column_categories)]
 
 if __name__ == "__main__":
     result_file_info = get_all_result_files()
-    df = pd.DataFrame(result_file_info,columns=["label", "path"])
+    for label, file_path in result_file_info:
+        aggregated_df = load_and_aggregate_columns(file_path)
+        break
 

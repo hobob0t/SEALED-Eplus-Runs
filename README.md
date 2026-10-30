@@ -22,7 +22,7 @@ Each run writes to a folder named after the IDF, e.g. `LRMF-Garden-Prototype_EX_
 ## Requirements
 
 - Python 3 with `eppy` and `pandas`
-- EnergyPlus 23.1 installed at `C:/EnergyPlusV23-1-0/` (`IDD_PATH` in `SEALD_Eplus.py`; keep it aligned with the IDFs)
+- EnergyPlus 23.1 installed at `C:/EnergyPlusV23-1-0/` (`IDD_PATH` in `SEALD_Eplus_baseline.py`; keep it aligned with the IDFs)
 
 ## Running simulations
 

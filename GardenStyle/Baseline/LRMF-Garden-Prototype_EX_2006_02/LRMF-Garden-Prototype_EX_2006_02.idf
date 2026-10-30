@@ -13201,22 +13201,7 @@ OUTPUT:VARIABLE,
 
 OUTPUT:VARIABLE,
     *,                        !- Key Value
-    Zone Infiltration Sensible Heat Gain Rate,    !- Variable Name
-    Timestep;                 !- Reporting Frequency
-
-OUTPUT:VARIABLE,
-    *,                        !- Key Value
-    Zone Infiltration Sensible Heat Loss Rate,    !- Variable Name
-    Timestep;                 !- Reporting Frequency
-
-OUTPUT:VARIABLE,
-    *,                        !- Key Value
-    Zone Infiltration Latent Heat Gain Rate,    !- Variable Name
-    Timestep;                 !- Reporting Frequency
-
-OUTPUT:VARIABLE,
-    *,                        !- Key Value
-    Zone Infiltration Latent Heat Loss Rate,    !- Variable Name
+    Infiltration Mass Flow Rate,    !- Variable Name
     Timestep;                 !- Reporting Frequency
 
 OUTPUTCONTROL:FILES,

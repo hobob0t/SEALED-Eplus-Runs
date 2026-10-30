@@ -10,7 +10,5 @@
 *.rdd
 *.shd
 *.sql
-*eplusssz.csv
-*eplustbl.csv
-*eplustbl.htm
-*epluszsz.csv
+*.csv
+*.htm

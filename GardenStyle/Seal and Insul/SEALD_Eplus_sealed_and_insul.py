@@ -23,10 +23,7 @@ def prepare_idf(idf_path, weather_path, run_folder=None):
         "Air System Total Heating Energy",
         "Air System Total Cooling Energy",
         "Zone Predicted Sensible Load to Heating Setpoint Heat Transfer Rate",
-        "Zone Infiltration Sensible Heat Gain Rate",
-        "Zone Infiltration Sensible Heat Loss Rate",
-        "Zone Infiltration Latent Heat Gain Rate",
-        "Zone Infiltration Latent Heat Loss Rate",
+        "Infiltration Mass Flow Rate",
     )
 
     idf_path = Path(idf_path)
@@ -74,6 +71,12 @@ def prepare_idf(idf_path, weather_path, run_folder=None):
     for field_name in file_control.fieldnames[1:]:  # skip the "key" field
         setattr(file_control, field_name, "Yes")
 
+    # R38 Ceilings
+    model = make_better_ceiling(model)
+
+    # Half Infiltration ACH
+    model = halve_ACH(model)
+
     # Save a separate modified IDF; leave the source IDF untouched.
     output_idf_path = run_folder / idf_path.name
     model.saveas(str(output_idf_path))
@@ -99,6 +102,14 @@ def halve_ACH(model):
         ).casefold()
         if "Unit" in zone_name and calculation_method == "airchanges/hour":
             infiltration.Air_Changes_per_Hour = infiltration.Air_Changes_per_Hour / 2
+    return model
+
+def make_better_ceiling(model):
+    # Update the "Ceil_Consol_Layer" material properties if it exists.
+    for material in model.idfobjects["MATERIAL"]:
+        if material.Name.casefold() == "ceil_consol_layer":
+            # For R38
+            material.Conductivity = 0.020875089
     return model
 
 
