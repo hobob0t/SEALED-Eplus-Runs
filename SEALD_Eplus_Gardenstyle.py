@@ -85,7 +85,7 @@ def prepare_idf(idf_path, weather_path, run_folder=None,better_ceilings=False, h
         shutil.copy2(weather_path, output_weather_path)
 
     # Uncomment to run the model immediately after preparing it.
-    #model.run(output_directory=str(run_folder))
+    model.run(output_directory=str(run_folder))
 
 
 # Not called yet; to be used later to reduce infiltration by half.
