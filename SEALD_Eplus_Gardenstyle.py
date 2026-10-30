@@ -84,8 +84,7 @@ def prepare_idf(idf_path, weather_path, run_folder=None,better_ceilings=False, h
     if weather_path.resolve() != output_weather_path.resolve():
         shutil.copy2(weather_path, output_weather_path)
 
-    idf = IDF(output_idf_path, output_weather_path)
-    idf.run()
+    model.run(output_directory=str(run_folder))
 
 
 # Not called yet; to be used later to reduce infiltration by half.
@@ -135,6 +134,6 @@ if __name__ == "__main__":
     if not idf_files:
         print("No .idf files found in the current directory.")
     else:
-        with Pool(processes=16) as pool:
+        with Pool(processes=15) as pool:
             # Map the function over the list of numbers in parallel
-            pool.map(runs_list, idf_files,)
+            pool.map(runs_list, idf_files)
