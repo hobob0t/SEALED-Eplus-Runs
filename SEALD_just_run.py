@@ -73,7 +73,7 @@ def run_pair(idf_epw_pair):
 
 
 if __name__ == "__main__":
-    run_directory = Path(r"GardenStyle\Seal and Insul")
+    run_directory = Path(r"GardenStyle\Baseline")
     memory_per_run_gb = 0.5
     reserve_gb = 1.0
     idf_epw_pairs = get_idf_epw_pairs(run_directory)
