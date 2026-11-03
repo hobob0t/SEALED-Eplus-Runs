@@ -18,6 +18,9 @@ def prepare_idf(idf_path, weather_path, run_folder=None,better_ceilings=False, h
     OUTPUT_VARIABLES = (
         "Air System Total Heating Energy",
         "Air System Total Cooling Energy",
+        "Cooling Coil Latent Cooling Energy",
+        "Cooling Coil Total Cooling Energy",
+        "Heating Coil Heating Energy",
         'Air System Electricity Energy',
         'Air System NaturalGas Energy',
         'Infiltration Mass',
