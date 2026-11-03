@@ -44,6 +44,9 @@ def load_and_aggregate_columns(path):
     column_categories = (
         "Air System Total Heating Energy",
         "Air System Total Cooling Energy",
+        "Cooling Coil Latent Cooling Energy",
+        "Cooling Coil Total Cooling Energy",
+        "Heating Coil Heating Energy",
         'Air System Electricity Energy',
         'Air System NaturalGas Energy',
         'Infiltration Mass',
@@ -86,4 +89,4 @@ if __name__ == "__main__":
         temp_df['scenario'] = scenario
         rows.append(temp_df)
 
-df = pd.DataFrame(rows)
+pd.DataFrame(rows).to_excel("aggregated_results.xlsx", index=False)
