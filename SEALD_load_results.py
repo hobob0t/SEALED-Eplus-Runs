@@ -12,7 +12,9 @@ def make_label(path):
     prototype = run_dir.parent.parent.name   # "GardenStyle"
     m = re.search(r'_(?:EX|NC)_(.+)$', run_dir.name)
     run = m.group(1) if m else run_dir.name
-    return f"{prototype} {scenario} {run}"
+    year, climatezone = run.rsplit("_", 1)
+    label = f"{prototype} {scenario} {run}"
+    return label, year, climatezone, scenario
 
 # search all subfolders recursively for eplusout.csv files and return a list of their paths
 def get_all_result_files():
@@ -26,8 +28,8 @@ def get_all_result_files():
     # a human readable name that we can use for plot labels later
     result_file_info = []
     for result_file in result_files:
-        label = make_label(result_file)
-        result_file_info.append((label, result_file))
+        label, year, climatezone, scenario = make_label(result_file)
+        result_file_info.append((label, year, climatezone, scenario, result_file))
     return result_file_info
 
 def load_data_from_csv(label, file_path):
@@ -66,12 +68,16 @@ def load_and_aggregate_columns(path):
 if __name__ == "__main__":
     result_file_info = get_all_result_files()
     rows = []
-    for label, file_path in result_file_info:
+    for label, year, climatezone, scenario, file_path in result_file_info:
         temp_df = load_and_aggregate_columns(file_path)
+        temp_df = temp_df.drop(columns='Date/Time')
         # watts to joules for 10 minute timesteps
         temp_df['Zone Predicted Sensible Load to Setpoint Heat Transfer Energy'] = temp_df['Zone Predicted Sensible Load to Setpoint Heat Transfer Rate'].abs()*600
         temp_df = temp_df.sum()
         temp_df['label']=label
+        temp_df['year'] = year
+        temp_df['climatezone'] = climatezone
+        temp_df['scenario'] = scenario
         rows.append(temp_df)
 
 df = pd.DataFrame(rows)

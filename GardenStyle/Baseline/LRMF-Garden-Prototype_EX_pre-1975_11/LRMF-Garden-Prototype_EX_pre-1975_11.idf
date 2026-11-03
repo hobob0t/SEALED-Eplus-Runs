@@ -13216,7 +13216,7 @@ OUTPUT:VARIABLE,
 
 OUTPUT:VARIABLE,
     *,                        !- Key Value
-    Zone Heating Setpoint Not Met,    !- Variable Name
+    Zone Heating Setpoint Not Met Time,    !- Variable Name
     Timestep;                 !- Reporting Frequency
 
 OUTPUT:VARIABLE,
