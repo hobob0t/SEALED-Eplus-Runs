@@ -73,6 +73,12 @@ if __name__ == "__main__":
         temp_df = temp_df.drop(columns='Date/Time')
         # watts to joules for 10 minute timesteps
         temp_df['Zone Predicted Sensible Load to Setpoint Heat Transfer Energy'] = temp_df['Zone Predicted Sensible Load to Setpoint Heat Transfer Rate'].abs()*600
+
+        # all numeric columns from joules to kWh
+        numeric_cols = temp_df.select_dtypes(include='number').columns.tolist()
+        for col in numeric_cols:
+            temp_df[col] = temp_df[col].abs()/3600000
+
         temp_df = temp_df.sum()
         temp_df['label']=label
         temp_df['year'] = year
