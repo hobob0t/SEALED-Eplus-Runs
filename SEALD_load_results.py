@@ -41,8 +41,12 @@ def load_and_aggregate_columns(path):
     column_categories = (
         "Air System Total Heating Energy",
         "Air System Total Cooling Energy",
-        "Zone Predicted Sensible Load to Heating Setpoint Heat Transfer Rate",
-        "Infiltration Mass Flow Rate"
+        'Air System Electricity Energy',
+        'Air System NaturalGas Energy',
+        'Infiltration Mass',
+        'Zone Predicted Sensible Load to Setpoint Heat Transfer Rate',
+        'Zone Heating Setpoint Not Met',
+        'Zone Cooling Setpoint Not Met Time'
     )
     for category in column_categories:
         # first allocate a new column with the category name and fill it with zeros
@@ -57,7 +61,10 @@ def load_and_aggregate_columns(path):
 
 if __name__ == "__main__":
     result_file_info = get_all_result_files()
+    rows = []
     for label, file_path in result_file_info:
-        aggregated_df = load_and_aggregate_columns(file_path)
-        break
+        temp_df = load_and_aggregate_columns(file_path).sum()
+        temp_df['label']=label
+        rows.append(temp_df)
+
 

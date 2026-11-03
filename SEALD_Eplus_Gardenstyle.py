@@ -18,8 +18,12 @@ def prepare_idf(idf_path, weather_path, run_folder=None,better_ceilings=False, h
     OUTPUT_VARIABLES = (
         "Air System Total Heating Energy",
         "Air System Total Cooling Energy",
-        "Zone Predicted Sensible Load to Heating Setpoint Heat Transfer Rate",
-        "Infiltration Mass Flow Rate",
+        'Air System Electricity Energy',
+        'Air System NaturalGas Energy',
+        'Infiltration Mass',
+        'Zone Predicted Sensible Load to Setpoint Heat Transfer Rate',
+        'Zone Heating Setpoint Not Met',
+        'Zone Cooling Setpoint Not Met Time'
     )
 
     idf_path = Path(idf_path)
@@ -88,7 +92,6 @@ def prepare_idf(idf_path, weather_path, run_folder=None,better_ceilings=False, h
     model.run(output_directory=str(run_folder))
 
 
-# Not called yet; to be used later to reduce infiltration by half.
 def halve_ACH(model):
     # Halve ACH only for infiltration objects using the AirChanges/Hour method
     # whose referenced zone name contains "Unit".
@@ -125,16 +128,27 @@ def make_eplaunch_options(idf):
         }
     return options
 
-def runs_list(idf_file):
+def runs_list_baseline(idf_file):
     weather_file = find_epw_in_idf(idf_file)
     run_path = 'GardenStyle/Baseline/{}'.format(idf_file.stem)
     return prepare_idf(idf_file, weather_file,run_folder=run_path,better_ceilings=False,halve_infiltration=False)
+
+def runs_list_sealed(idf_file):
+    weather_file = find_epw_in_idf(idf_file)
+    run_path = 'GardenStyle/Sealed and Insulated/{}'.format(idf_file.stem)
+    return prepare_idf(idf_file, weather_file,run_folder=run_path,better_ceilings=True,halve_infiltration=True)
 
 if __name__ == "__main__":
     idf_files = sorted(Path("GardenStyle/UnmodifiedIDF").glob("*.idf"))
     if not idf_files:
         print("No .idf files found in the current directory.")
     else:
+        # Run all baselines
         with Pool(processes=40) as pool:
             # Map the function over the list of numbers in parallel
-            pool.map(runs_list, idf_files)
+            pool.map(runs_list_baseline, idf_files)
+
+        # Run all sealed and insulated
+        with Pool(processes=40) as pool:
+            # Map the function over the list of numbers in parallel
+            pool.map(runs_list_sealed, idf_files)

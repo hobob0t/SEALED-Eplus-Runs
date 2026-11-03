@@ -13196,12 +13196,32 @@ OUTPUT:VARIABLE,
 
 OUTPUT:VARIABLE,
     *,                        !- Key Value
-    Zone Predicted Sensible Load to Heating Setpoint Heat Transfer Rate,    !- Variable Name
+    Air System Electricity Energy,    !- Variable Name
     Timestep;                 !- Reporting Frequency
 
 OUTPUT:VARIABLE,
     *,                        !- Key Value
-    Infiltration Mass Flow Rate,    !- Variable Name
+    Air System NaturalGas Energy,    !- Variable Name
+    Timestep;                 !- Reporting Frequency
+
+OUTPUT:VARIABLE,
+    *,                        !- Key Value
+    Infiltration Mass,        !- Variable Name
+    Timestep;                 !- Reporting Frequency
+
+OUTPUT:VARIABLE,
+    *,                        !- Key Value
+    Zone Predicted Sensible Load to Setpoint Heat Transfer Rate,    !- Variable Name
+    Timestep;                 !- Reporting Frequency
+
+OUTPUT:VARIABLE,
+    *,                        !- Key Value
+    Zone Heating Setpoint Not Met,    !- Variable Name
+    Timestep;                 !- Reporting Frequency
+
+OUTPUT:VARIABLE,
+    *,                        !- Key Value
+    Zone Cooling Setpoint Not Met Time,    !- Variable Name
     Timestep;                 !- Reporting Frequency
 
 OUTPUTCONTROL:FILES,
