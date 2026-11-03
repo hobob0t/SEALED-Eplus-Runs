@@ -5,54 +5,65 @@ Scripts for batch-running EnergyPlus (v23.1) models of the LRMF Garden Style pro
 ## Layout
 
 ```
-Runs/
-├── SEALD_load_results.py        # Finds eplusout.csv files and builds labels
+SALED Eplus Runs/
+├── SEALD_Eplus_Gardenstyle.py   # Prepare and run models (baseline + sealed/insulated)
+├── SEALD_just_run.py            # Re-run existing IDF/EPW pairs without modifying them
+├── SEALD_load_results.py        # Find eplusout.csv files, build labels, aggregate results
+├── utils.py                     # Helpers (find_epw_in_idf, get_idf_epw_pairs)
+├── Results.xlsx                 # Hand-curated results
+├── aggregated_results.xlsx      # Output of SEALD_load_results.py
 └── GardenStyle/                 # Prototype
-    ├── Baseline/                # Unmodified models
-    │   ├── *.idf, Weather/      # Input models and weather files
-    │   ├── SEALD_Eplus.py       # Prepare and run models
-    │   └── utils.py             # Helpers (e.g. find the EPW referenced by an IDF)
-    └── Seal and Insul/          # Same models with envelope upgrades
-        ├── SEALD_Eplus.py
-        └── utils.py
+    ├── UnmodifiedIDF/           # Source IDFs (never modified) and the Weather/ folder of .epw files
+    ├── Baseline/                # Run outputs with no envelope changes
+    │   └── LRMF-Garden-Prototype_EX_YYYY_NN/   # eplusout.csv, eplustbl.htm, eplusout.sql, ...
+    └── Sealed and Insulated/    # Run outputs with envelope upgrades
+        └── LRMF-Garden-Prototype_EX_YYYY_NN/
 ```
 
-Each run writes to a folder named after the IDF, e.g. `LRMF-Garden-Prototype_EX_pre-1975_14/`, containing `eplusout.csv`, `eplustbl.htm`, `eplusout.sql`, etc. `EX` and `NC` in the name are existing and new construction; the trailing part (`1975_01`, `2022_11`, `pre-1975_14`) identifies the vintage and variant.
+Each run folder is named after the source IDF, e.g. `LRMF-Garden-Prototype_EX_1975_14/`. `EX` and `NC` mark existing and new construction; the trailing part (`1975_01`, `2022_11`, `pre-1975_14`) identifies the vintage and climate zone.
 
 ## Requirements
 
 - Python 3 with `eppy` and `pandas`
-- EnergyPlus 23.1 installed at `C:/EnergyPlusV23-1-0/` (`IDD_PATH` in `SEALD_Eplus_baseline.py`; keep it aligned with the IDFs)
+- EnergyPlus 23.1 installed at `C:/EnergyPlusV23-1-0/` (`IDD_PATH` in `SEALD_Eplus_Gardenstyle.py` and `SEALD_just_run.py`; keep it aligned with the IDFs)
 
 ## Running simulations
 
-From a scenario folder (`Baseline` or `Seal and Insul`) containing the `.idf` files:
+From the project root:
 
 ```
-python SEALD_Eplus.py
+python SEALD_Eplus_Gardenstyle.py
 ```
 
-For each `.idf` in the current directory it:
+This globs every `.idf` in `GardenStyle/UnmodifiedIDF/` and, for each one:
 
-1. Finds the EPW weather file named in the IDF (`utils.find_epw_in_idf`; searched in the IDF folder and `Weather` folders).
-2. Adds output variables at `Timestep` frequency: air system heating/cooling energy, zone predicted sensible heating load, and zone infiltration sensible/latent gains and losses.
+1. Finds the EPW weather file named in the IDF (`utils.find_epw_in_idf`; searched in the IDF folder and sibling `Weather/` folders).
+2. Adds output variables at `Timestep` frequency: air system heating/cooling/electricity/gas energy, cooling coil latent and total, heating coil energy, infiltration mass, zone predicted sensible load, and heating/cooling setpoint not-met time.
 3. Sets ISO 8601 timestamps stamped at the start of each interval.
 4. Enables all `OutputControl:Files` outputs (including CSV).
-5. Saves the modified IDF and a copy of the EPW into a new run folder.
-6. Runs EnergyPlus there. Models are run in parallel (CPU count - 1 workers). Ctrl+C stops all workers.
+5. Optionally applies scenario envelope changes (see below).
+6. Saves the modified IDF and a copy of the EPW into a new run folder under `GardenStyle/<scenario>/<idf stem>/`.
+7. Runs EnergyPlus there. Runs are parallelized with a `multiprocessing.Pool` (currently 40 workers; adjust in `__main__`).
 
-The source IDFs are never modified.
+The source IDFs under `UnmodifiedIDF/` are never modified.
 
-### Scenario differences
+### Scenarios
 
-- **Baseline**: output setup only.
-- **Seal and Insul**: also upgrades the ceiling to R-38 (changes `Ceil_Consol_Layer` conductivity) and halves infiltration ACH for zones with "Unit" in their name.
-- Note: we changed conductivity but not thickness. We found that these CalBEM models all have the same thickness (at least so far. We should recheck that later when we do more scenarios)
+Both scenarios are run back-to-back from the same `__main__`:
+
+- **Baseline** (`runs_list_baseline`): output setup only, written to `GardenStyle/Baseline/`.
+- **Sealed and Insulated** (`runs_list_sealed`): also upgrades the ceiling to R-38 (changes the `Ceil_Consol_Layer` material conductivity via `make_better_ceiling`) and halves infiltration ACH for zones with "Unit" in their name (`halve_ACH`). Written to `GardenStyle/Sealed and Insulated/`.
+- Note: we changed ceiling conductivity but not thickness. All CalBEM models checked so far have the same thickness — recheck when adding more scenarios.
+
+### Re-running without re-preparing
+
+`SEALD_just_run.py` walks a run directory (default `GardenStyle/Baseline`), pairs each `.idf` with the single `.epw` beside it, and re-runs them in parallel. Worker count is sized by available RAM (`choose_worker_count`, default 0.5 GB/run with 1 GB reserve). Useful when the IDFs are already prepared and you just need fresh outputs.
 
 ## Loading results
 
-`SEALD_load_results.py` (run from `Runs/`):
+`SEALD_load_results.py` (run from the project root):
 
-- `make_label(path)` builds a readable label from an `eplusout.csv` path: prototype, scenario and run (e.g. `GardenStyle Seal and Insul pre-1975_14`). It assumes the path layout `<prototype>/<scenario>/<run folder>/eplusout.csv`.
-- `get_all_result_files()` recursively finds every `eplusout.csv` under the current directory and returns a list of `{label: path}` dicts, for use as plot labels.
-- Running the script directly writes these to `result_file_info.csv`.
+- `make_label(path)` builds a readable label from an `eplusout.csv` path and parses out `year` and `climatezone`. Assumes the path layout `<prototype>/<scenario>/<run folder>/eplusout.csv`.
+- `get_all_result_files()` recursively finds every `eplusout.csv` under the current directory and returns `(label, year, climatezone, scenario, path)` tuples.
+- `load_and_aggregate_columns(path)` sums per-zone columns into the categories listed above, skipping attic zones.
+- Running the script directly aggregates every run: converts the sensible load rate to energy (W → J for 10-minute timesteps), converts all numeric columns from J to kWh, sums each column over the year, and writes one row per run to `aggregated_results.xlsx`.
