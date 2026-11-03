@@ -22,7 +22,7 @@ def prepare_idf(idf_path, weather_path, run_folder=None,better_ceilings=False, h
         'Air System NaturalGas Energy',
         'Infiltration Mass',
         'Zone Predicted Sensible Load to Setpoint Heat Transfer Rate',
-        'Zone Heating Setpoint Not Met',
+        'Zone Heating Setpoint Not Met Time',
         'Zone Cooling Setpoint Not Met Time'
     )
 

@@ -37,6 +37,7 @@ def load_data_from_csv(label, file_path):
     return df
 
 def load_and_aggregate_columns(path):
+    print(path)
     df = pd.read_csv(path)
     column_categories = (
         "Air System Total Heating Energy",
@@ -45,7 +46,7 @@ def load_and_aggregate_columns(path):
         'Air System NaturalGas Energy',
         'Infiltration Mass',
         'Zone Predicted Sensible Load to Setpoint Heat Transfer Rate',
-        'Zone Heating Setpoint Not Met',
+        'Zone Heating Setpoint Not Met Time',
         'Zone Cooling Setpoint Not Met Time'
     )
     for category in column_categories:
@@ -55,7 +56,10 @@ def load_and_aggregate_columns(path):
         for col in df.columns:
             # if the category name is a substring of the column name, sum the values of that column into the new category column
             if category in col:
-                df[category] += df[col]
+                if 'ATTIC' in col.upper():
+                    pass
+                else:
+                    df[category] += df[col]
 
     return df[["Date/Time"] + list(column_categories)]
 
@@ -63,8 +67,11 @@ if __name__ == "__main__":
     result_file_info = get_all_result_files()
     rows = []
     for label, file_path in result_file_info:
-        temp_df = load_and_aggregate_columns(file_path).sum()
+        temp_df = load_and_aggregate_columns(file_path)
+        # watts to joules for 10 minute timesteps
+        temp_df['Zone Predicted Sensible Load to Setpoint Heat Transfer Energy'] = temp_df['Zone Predicted Sensible Load to Setpoint Heat Transfer Rate'].abs()*600
+        temp_df = temp_df.sum()
         temp_df['label']=label
         rows.append(temp_df)
 
-
+df = pd.DataFrame(rows)
