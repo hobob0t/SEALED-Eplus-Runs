@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="f98250ae-4ab5-479b-a4e0-b272ffd7f036" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/Runs.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Results.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/Results.xlsx" afterDir="false" />
+    <list default="true" id="f98250ae-4ab5-479b-a4e0-b272ffd7f036" name="Changes" comment="commit">
+      <change beforePath="$PROJECT_DIR$/.idea/SALED Eplus Runs.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/SALED Eplus Runs.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/SEALD_load_results.py" beforeDir="false" afterPath="$PROJECT_DIR$/SEALD_load_results.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aggregated_results.xlsx" beforeDir="false" afterPath="$PROJECT_DIR$/aggregated_results.xlsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,7 +16,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="1873" />
+    <option name="cachedIndexableFilesCount" value="1874" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -46,61 +45,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.816606997244223" />
-      <entry key="MS500" value="5.168320736126396" />
-      <entry key="S2" value="13.154929911825047" />
-      <entry key="S5" value="17.238057131358882" />
-      <entry key="S10" value="19.06644012527085" />
-      <entry key="S30" value="24.839952971912133" />
-      <entry key="S60" value="33.422572195841255" />
-      <entry key="M2" value="42.26534623436721" />
-      <entry key="M5" value="50.189113137042945" />
-      <entry key="M10" value="53.41985401923427" />
-      <entry key="M15" value="54.57260614559717" />
-      <entry key="M30" value="55.76551655099902" />
-      <entry key="H1" value="56.37747129251478" />
-      <entry key="H2" value="56.68740243434611" />
-      <entry key="H4" value="56.84336647002785" />
-      <entry key="D1" value="56.97384779592636" />
-      <entry key="W1" value="56.9962628276281" />
+      <entry key="MS100" value="1.0227189996231782" />
+      <entry key="MS500" value="1.5275060574305344" />
+      <entry key="S2" value="2.319177454698405" />
+      <entry key="S5" value="2.6798297367534145" />
+      <entry key="S10" value="2.830539639656439" />
+      <entry key="S30" value="3.027012639947688" />
+      <entry key="S60" value="3.9358217162810263" />
+      <entry key="M2" value="8.006166886463419" />
+      <entry key="M5" value="27.71908075929307" />
+      <entry key="M10" value="51.671946228372384" />
+      <entry key="M15" value="64.88744764654379" />
+      <entry key="M30" value="82.22689674123266" />
+      <entry key="H1" value="94.09021422969919" />
+      <entry key="H2" value="108.97144769114064" />
+      <entry key="H4" value="130.99185966338328" />
+      <entry key="D1" value="174.1925764372719" />
+      <entry key="W1" value="185.8829627777795" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
+      <entry key="MS500" value="1.3067289964844072E-84" />
+      <entry key="S2" value="1.0691690589376548E-21" />
+      <entry key="S5" value="4.08901673895322E-9" />
+      <entry key="S10" value="6.400160521462283E-5" />
+      <entry key="S30" value="0.04381925769136111" />
+      <entry key="S60" value="0.26186368924461717" />
+      <entry key="M2" value="0.6959630944300548" />
+      <entry key="M5" value="1.297986650475614" />
+      <entry key="M10" value="1.6084457731974318" />
+      <entry key="M15" value="1.7289479815609567" />
+      <entry key="M30" value="1.859741814776068" />
+      <entry key="H1" value="1.96152743748738" />
+      <entry key="H2" value="2.2218547495473406" />
+      <entry key="H4" value="2.700247211940467" />
+      <entry key="D1" value="3.6832117238821733" />
+      <entry key="W1" value="3.9514009138880537" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.7616939351870449" />
-      <entry key="MS500" value="5.1365920604584545" />
-      <entry key="S2" value="13.134480525621553" />
-      <entry key="S5" value="17.227285948901635" />
-      <entry key="S10" value="19.060450050493753" />
-      <entry key="S30" value="24.83648610633226" />
-      <entry key="S60" value="33.41938494438702" />
-      <entry key="M2" value="42.26293101839957" />
-      <entry key="M5" value="50.18783744620354" />
-      <entry key="M10" value="53.41915147283611" />
-      <entry key="M15" value="54.57212226031346" />
-      <entry key="M30" value="55.76526654313189" />
-      <entry key="H1" value="56.37734421326592" />
-      <entry key="H2" value="56.68733836834824" />
-      <entry key="H4" value="56.843334304481786" />
-      <entry key="D1" value="56.97384241651123" />
-      <entry key="W1" value="56.99626205868631" />
+      <entry key="MS100" value="0.9809070971755278" />
+      <entry key="MS500" value="1.5140484786416764" />
+      <entry key="S2" value="2.31373378153267" />
+      <entry key="S5" value="2.6772647402152363" />
+      <entry key="S10" value="2.829226868737517" />
+      <entry key="S30" value="3.0670343160385176" />
+      <entry key="S60" value="4.184949149381783" />
+      <entry key="M2" value="8.682247838490827" />
+      <entry key="M5" value="28.99962019778984" />
+      <entry key="M10" value="53.268312453140815" />
+      <entry key="M15" value="66.60726451110868" />
+      <entry key="M30" value="84.08139627032533" />
+      <entry key="H1" value="96.0488882523146" />
+      <entry key="H2" value="111.19171829305068" />
+      <entry key="H4" value="133.69119584576993" />
+      <entry key="D1" value="177.87559761637587" />
+      <entry key="W1" value="189.8343349823837" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
@@ -115,6 +114,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.SEALD_load_results.executor": "Run",
     "RunOnceActivity.MCP Project settings loaded": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -133,6 +133,35 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration name="SEALD_load_results" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="SALED Eplus Runs" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/SEALD_load_results.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.SEALD_load_results" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -148,11 +177,27 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1793734048744</updated>
-      <workItem from="1793734050202" duration="549000" />
+      <workItem from="1793734050202" duration="5131000" />
     </task>
+    <task id="LOCAL-00001" summary="commit">
+      <option name="closed" value="true" />
+      <created>1793734650232</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1793734650232</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/SALED_Eplus_Runs$SEALD_load_results.coverage" NAME="SEALD_load_results Coverage Results" MODIFIED="1793734808851" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

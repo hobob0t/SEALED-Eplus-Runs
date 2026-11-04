@@ -73,20 +73,25 @@ if __name__ == "__main__":
     rows = []
     for label, year, climatezone, scenario, file_path in result_file_info:
         temp_df = load_and_aggregate_columns(file_path)
-        temp_df = temp_df.drop(columns='Date/Time')
+
         # watts to joules for 10 minute timesteps
         temp_df['Zone Predicted Sensible Load to Setpoint Heat Transfer Energy'] = temp_df['Zone Predicted Sensible Load to Setpoint Heat Transfer Rate'].abs()*600
 
-        # all numeric columns from joules to kWh
-        numeric_cols = temp_df.select_dtypes(include='number').columns.tolist()
-        for col in numeric_cols:
-            temp_df[col] = temp_df[col].abs()/3600000
+        # all energy columns from joules to kWh
+        # for col in temp_df.columns:
+        #     if 'ENERGY' in col.upper():
+        #         temp_df[col] = temp_df[col].abs() / 3600000
 
-        temp_df = temp_df.sum()
-        temp_df['label']=label
-        temp_df['year'] = year
+        # sum if numeric, else take first value (for non-numeric columns)
+        temp_df = temp_df.agg(
+            lambda col: col.sum() if pd.api.types.is_numeric_dtype(col) else col.iloc[0]
+        )
+
+        temp_df['label'] = label
+        temp_df['vintage'] = year
         temp_df['climatezone'] = climatezone
         temp_df['scenario'] = scenario
+
         rows.append(temp_df)
 
 pd.DataFrame(rows).to_excel("aggregated_results.xlsx", index=False)
