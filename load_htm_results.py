@@ -57,7 +57,7 @@ def process_results(sim_dir):
 
 if __name__ == "__main__":
     results = []
-    with Pool(processes=16) as p:
+    with Pool(processes=64) as p:
         results = p.map(process_results, all_folders)
 
     # Filter out None values while keeping falsy values like 0 or False
