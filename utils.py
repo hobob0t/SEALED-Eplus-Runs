@@ -1,6 +1,7 @@
+import idfkit
 import re
 from pathlib import Path
-from eppy.modeleditor import IDF
+import pandas as pd
 
 # Search idf file for epw to be used
 # it's embedded in the idf file as a comment, but we can parse it out
@@ -116,3 +117,43 @@ def get_idf_epw_pairs(run_folder):
 #                 "density": material.Density,
 #                 "specific_heat": material.Specific_Heat
 #             })
+
+# Check Res_Ext_Wall construction attributes
+idf_files = sorted(Path("GardenStyle/UnmodifiedIDF").glob("*.idf"))
+
+wall_materials = []
+
+for idf_file in idf_files:
+    model = idfkit.load_idf(idf_file)
+    for construction in model["Construction"]:
+        if construction.name.casefold() == "res_ext_wall":
+            print(f"Found 'Res_Ext_Wall' in {idf_file}:")
+            temp_dict = {}
+            temp_dict["idf"] = str(idf_file)
+            for field_name in construction.fieldnames:
+                field_value = construction[field_name]
+                print(f"  {field_name}: {field_value}")
+                temp_dict[field_name] = field_value
+            wall_materials.append(temp_dict)
+
+wall_constructions_df = pd.DataFrame(wall_materials)
+
+#Check wall_consol_layer material attributes
+idf_files = sorted(Path("GardenStyle/UnmodifiedIDF").glob("*.idf"))
+
+walls_list = []
+
+for idf_file in idf_files:
+    model = idfkit.load_idf(idf_file)
+    for material in model["Material"]:
+        if material.name.casefold() == "wall_consol_layer":
+            print(f"Found 'Wall_Consol_Layer' in {idf_file}:")
+            temp_dict = {}
+            temp_dict["idf"] = str(idf_file)
+            for field_name in material.fieldnames:
+                field_value = material[field_name]
+                print(f"  {field_name}: {field_value}")
+                temp_dict[field_name] = field_value
+            walls_list.append(temp_dict)
+
+wall_materials_df = pd.DataFrame(walls_list)

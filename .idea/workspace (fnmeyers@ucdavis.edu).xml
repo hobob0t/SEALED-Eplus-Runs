@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f98250ae-4ab5-479b-a4e0-b272ffd7f036" name="Changes" comment="run">
+      <change beforePath="$PROJECT_DIR$/.idea/SALED Eplus Runs.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/SALED Eplus Runs.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_01/LRMF-Garden-Prototype_EX_1975_01.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_02/LRMF-Garden-Prototype_EX_1975_02.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_03/LRMF-Garden-Prototype_EX_1975_03.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_04/LRMF-Garden-Prototype_EX_1975_04.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_05/LRMF-Garden-Prototype_EX_1975_05.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_06/LRMF-Garden-Prototype_EX_1975_06.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_07/LRMF-Garden-Prototype_EX_1975_07.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_08/LRMF-Garden-Prototype_EX_1975_08.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_09/LRMF-Garden-Prototype_EX_1975_09.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_10/LRMF-Garden-Prototype_EX_1975_10.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_11/LRMF-Garden-Prototype_EX_1975_11.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_12/LRMF-Garden-Prototype_EX_1975_12.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_13/LRMF-Garden-Prototype_EX_1975_13.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_14/LRMF-Garden-Prototype_EX_1975_14.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_15/LRMF-Garden-Prototype_EX_1975_15.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1975_16/LRMF-Garden-Prototype_EX_1975_16.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_01/LRMF-Garden-Prototype_EX_1984_01.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_02/LRMF-Garden-Prototype_EX_1984_02.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_03/LRMF-Garden-Prototype_EX_1984_03.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_04/LRMF-Garden-Prototype_EX_1984_04.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_05/LRMF-Garden-Prototype_EX_1984_05.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_06/LRMF-Garden-Prototype_EX_1984_06.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_07/LRMF-Garden-Prototype_EX_1984_07.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_08/LRMF-Garden-Prototype_EX_1984_08.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_09/LRMF-Garden-Prototype_EX_1984_09.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_10/LRMF-Garden-Prototype_EX_1984_10.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_11/LRMF-Garden-Prototype_EX_1984_11.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_12/LRMF-Garden-Prototype_EX_1984_12.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_13/LRMF-Garden-Prototype_EX_1984_13.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_14/LRMF-Garden-Prototype_EX_1984_14.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_15/LRMF-Garden-Prototype_EX_1984_15.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_1984_16/LRMF-Garden-Prototype_EX_1984_16.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_01/LRMF-Garden-Prototype_EX_2006_01.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_02/LRMF-Garden-Prototype_EX_2006_02.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_03/LRMF-Garden-Prototype_EX_2006_03.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_04/LRMF-Garden-Prototype_EX_2006_04.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_05/LRMF-Garden-Prototype_EX_2006_05.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_06/LRMF-Garden-Prototype_EX_2006_06.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_07/LRMF-Garden-Prototype_EX_2006_07.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_08/LRMF-Garden-Prototype_EX_2006_08.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_09/LRMF-Garden-Prototype_EX_2006_09.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_10/LRMF-Garden-Prototype_EX_2006_10.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_11/LRMF-Garden-Prototype_EX_2006_11.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_12/LRMF-Garden-Prototype_EX_2006_12.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_13/LRMF-Garden-Prototype_EX_2006_13.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_14/LRMF-Garden-Prototype_EX_2006_14.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_15/LRMF-Garden-Prototype_EX_2006_15.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_2006_16/LRMF-Garden-Prototype_EX_2006_16.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_01/LRMF-Garden-Prototype_EX_pre-1975_01.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_02/LRMF-Garden-Prototype_EX_pre-1975_02.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_03/LRMF-Garden-Prototype_EX_pre-1975_03.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_04/LRMF-Garden-Prototype_EX_pre-1975_04.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_05/LRMF-Garden-Prototype_EX_pre-1975_05.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_06/LRMF-Garden-Prototype_EX_pre-1975_06.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_07/LRMF-Garden-Prototype_EX_pre-1975_07.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_08/LRMF-Garden-Prototype_EX_pre-1975_08.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_09/LRMF-Garden-Prototype_EX_pre-1975_09.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_10/LRMF-Garden-Prototype_EX_pre-1975_10.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_11/LRMF-Garden-Prototype_EX_pre-1975_11.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_12/LRMF-Garden-Prototype_EX_pre-1975_12.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_13/LRMF-Garden-Prototype_EX_pre-1975_13.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_14/LRMF-Garden-Prototype_EX_pre-1975_14.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_15/LRMF-Garden-Prototype_EX_pre-1975_15.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Baseline/LRMF-Garden-Prototype_EX_pre-1975_16/LRMF-Garden-Prototype_EX_pre-1975_16.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_01/CA_ARCATA-AP_725945S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_01/LRMF-Garden-Prototype_EX_1975_01.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_02/CA_SANTA-ROSA-AP_724957S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_02/LRMF-Garden-Prototype_EX_1975_02.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_03/CA_OAKLAND-METRO-AP_724930S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_03/LRMF-Garden-Prototype_EX_1975_03.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_04/CA_SAN-JOSE-IAP_724945S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_04/LRMF-Garden-Prototype_EX_1975_04.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_05/CA_SANTA-MARIA-PUBLIC-AP_723940S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_05/LRMF-Garden-Prototype_EX_1975_05.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_06/CA_TORRANCE-MUNI-AP_722955S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_06/LRMF-Garden-Prototype_EX_1975_06.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_07/CA_SAN-DIEGO-LINDBERGH-FLD_722900S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_07/LRMF-Garden-Prototype_EX_1975_07.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_08/CA_FULLERTON-MUNI-AP_722976S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_08/LRMF-Garden-Prototype_EX_1975_08.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_09/CA_BURBANK-GLNDLE-PASAD-AP_722880S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_09/LRMF-Garden-Prototype_EX_1975_09.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_10/CA_RIVERSIDE-MUNI_722869S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_10/LRMF-Garden-Prototype_EX_1975_10.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_11/CA_RED-BLUFF-MUNI-AP_725910S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_11/LRMF-Garden-Prototype_EX_1975_11.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_12/CA_SACRAMENTO-EXECUTIVE-AP_724830S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_12/LRMF-Garden-Prototype_EX_1975_12.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_13/CA_FRESNO-YOSEMITE-IAP_723890S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_13/LRMF-Garden-Prototype_EX_1975_13.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_14/CA_PALMDALE-AP_723820S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_14/LRMF-Garden-Prototype_EX_1975_14.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_15/CA_PALM-SPRINGS-IAP_722868S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_15/LRMF-Garden-Prototype_EX_1975_15.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_16/CA_BLUE-CANYON-AP_725845S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1975_16/LRMF-Garden-Prototype_EX_1975_16.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_01/CA_ARCATA-AP_725945S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_01/LRMF-Garden-Prototype_EX_1984_01.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_02/CA_SANTA-ROSA-AP_724957S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_02/LRMF-Garden-Prototype_EX_1984_02.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_03/CA_OAKLAND-METRO-AP_724930S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_03/LRMF-Garden-Prototype_EX_1984_03.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_04/CA_SAN-JOSE-IAP_724945S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_04/LRMF-Garden-Prototype_EX_1984_04.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_05/CA_SANTA-MARIA-PUBLIC-AP_723940S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_05/LRMF-Garden-Prototype_EX_1984_05.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_06/CA_TORRANCE-MUNI-AP_722955S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_06/LRMF-Garden-Prototype_EX_1984_06.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_07/CA_SAN-DIEGO-LINDBERGH-FLD_722900S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_07/LRMF-Garden-Prototype_EX_1984_07.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_08/CA_FULLERTON-MUNI-AP_722976S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_08/LRMF-Garden-Prototype_EX_1984_08.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_09/CA_BURBANK-GLNDLE-PASAD-AP_722880S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_09/LRMF-Garden-Prototype_EX_1984_09.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_10/CA_RIVERSIDE-MUNI_722869S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_10/LRMF-Garden-Prototype_EX_1984_10.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_11/CA_RED-BLUFF-MUNI-AP_725910S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_11/LRMF-Garden-Prototype_EX_1984_11.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_12/CA_SACRAMENTO-EXECUTIVE-AP_724830S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_12/LRMF-Garden-Prototype_EX_1984_12.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_13/CA_FRESNO-YOSEMITE-IAP_723890S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_13/LRMF-Garden-Prototype_EX_1984_13.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_14/CA_PALMDALE-AP_723820S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_14/LRMF-Garden-Prototype_EX_1984_14.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_15/CA_PALM-SPRINGS-IAP_722868S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_15/LRMF-Garden-Prototype_EX_1984_15.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_16/CA_BLUE-CANYON-AP_725845S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_1984_16/LRMF-Garden-Prototype_EX_1984_16.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_01/CA_ARCATA-AP_725945S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_01/LRMF-Garden-Prototype_EX_2006_01.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_02/CA_SANTA-ROSA-AP_724957S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_02/LRMF-Garden-Prototype_EX_2006_02.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_03/CA_OAKLAND-METRO-AP_724930S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_03/LRMF-Garden-Prototype_EX_2006_03.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_04/CA_SAN-JOSE-IAP_724945S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_04/LRMF-Garden-Prototype_EX_2006_04.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_05/CA_SANTA-MARIA-PUBLIC-AP_723940S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_05/LRMF-Garden-Prototype_EX_2006_05.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_06/CA_TORRANCE-MUNI-AP_722955S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_06/LRMF-Garden-Prototype_EX_2006_06.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_07/CA_SAN-DIEGO-LINDBERGH-FLD_722900S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_07/LRMF-Garden-Prototype_EX_2006_07.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_08/CA_FULLERTON-MUNI-AP_722976S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_08/LRMF-Garden-Prototype_EX_2006_08.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_09/CA_BURBANK-GLNDLE-PASAD-AP_722880S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_09/LRMF-Garden-Prototype_EX_2006_09.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_10/CA_RIVERSIDE-MUNI_722869S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_10/LRMF-Garden-Prototype_EX_2006_10.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_11/CA_RED-BLUFF-MUNI-AP_725910S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_11/LRMF-Garden-Prototype_EX_2006_11.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_12/CA_SACRAMENTO-EXECUTIVE-AP_724830S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_12/LRMF-Garden-Prototype_EX_2006_12.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_13/CA_FRESNO-YOSEMITE-IAP_723890S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_13/LRMF-Garden-Prototype_EX_2006_13.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_14/CA_PALMDALE-AP_723820S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_14/LRMF-Garden-Prototype_EX_2006_14.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_15/CA_PALM-SPRINGS-IAP_722868S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_15/LRMF-Garden-Prototype_EX_2006_15.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_16/CA_BLUE-CANYON-AP_725845S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_2006_16/LRMF-Garden-Prototype_EX_2006_16.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_01/CA_ARCATA-AP_725945S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_01/LRMF-Garden-Prototype_EX_pre-1975_01.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_02/CA_SANTA-ROSA-AP_724957S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_02/LRMF-Garden-Prototype_EX_pre-1975_02.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_03/CA_OAKLAND-METRO-AP_724930S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_03/LRMF-Garden-Prototype_EX_pre-1975_03.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_04/CA_SAN-JOSE-IAP_724945S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_04/LRMF-Garden-Prototype_EX_pre-1975_04.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_05/CA_SANTA-MARIA-PUBLIC-AP_723940S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_05/LRMF-Garden-Prototype_EX_pre-1975_05.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_06/CA_TORRANCE-MUNI-AP_722955S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_06/LRMF-Garden-Prototype_EX_pre-1975_06.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_07/CA_SAN-DIEGO-LINDBERGH-FLD_722900S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_07/LRMF-Garden-Prototype_EX_pre-1975_07.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_08/CA_FULLERTON-MUNI-AP_722976S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_08/LRMF-Garden-Prototype_EX_pre-1975_08.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_09/CA_BURBANK-GLNDLE-PASAD-AP_722880S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_09/LRMF-Garden-Prototype_EX_pre-1975_09.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_10/CA_RIVERSIDE-MUNI_722869S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_10/LRMF-Garden-Prototype_EX_pre-1975_10.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_11/CA_RED-BLUFF-MUNI-AP_725910S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_11/LRMF-Garden-Prototype_EX_pre-1975_11.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_12/CA_SACRAMENTO-EXECUTIVE-AP_724830S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_12/LRMF-Garden-Prototype_EX_pre-1975_12.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_13/CA_FRESNO-YOSEMITE-IAP_723890S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_13/LRMF-Garden-Prototype_EX_pre-1975_13.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_14/CA_PALMDALE-AP_723820S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_14/LRMF-Garden-Prototype_EX_pre-1975_14.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_15/CA_PALM-SPRINGS-IAP_722868S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_15/LRMF-Garden-Prototype_EX_pre-1975_15.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_16/CA_BLUE-CANYON-AP_725845S_CZ2022.epw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/GardenStyle/Sealed and Insulated/LRMF-Garden-Prototype_EX_pre-1975_16/LRMF-Garden-Prototype_EX_pre-1975_16.idf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/SEALD_Eplus_Gardenstyle.py" beforeDir="false" afterPath="$PROJECT_DIR$/SEALD_Eplus_Gardenstyle.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/SEALD_just_run.py" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="1873" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;hobob0t&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/hobob0t/SEALED-Eplus-Runs.git&quot;,
+    &quot;accountId&quot;: &quot;26e14ea4-2e2e-4f34-b10f-5b08ebbb1fb3&quot;
+  }
+}</component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000000000635" />
+      <entry key="MS500" value="1.0024631970103743" />
+      <entry key="S2" value="1.3430817288332435" />
+      <entry key="S5" value="2.1238180745140984" />
+      <entry key="S10" value="2.8095942597628154" />
+      <entry key="S30" value="4.55818586530582" />
+      <entry key="S60" value="6.450689897113312" />
+      <entry key="M2" value="8.221462789907328" />
+      <entry key="M5" value="9.735049663043084" />
+      <entry key="M10" value="10.338599378555003" />
+      <entry key="M15" value="10.552365032260672" />
+      <entry key="M30" value="10.772760819575364" />
+      <entry key="H1" value="10.885515305485493" />
+      <entry key="H2" value="10.957476155133413" />
+      <entry key="H4" value="11.894005030857466" />
+      <entry key="D1" value="39.664215445811585" />
+      <entry key="W1" value="62.669189966870846" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.4715666173985302E-9" />
+      <entry key="MS500" value="0.017397961111876963" />
+      <entry key="S2" value="0.5839295189364976" />
+      <entry key="S5" value="1.6211668884692472" />
+      <entry key="S10" value="2.487985321205632" />
+      <entry key="S30" value="4.414758727726443" />
+      <entry key="S60" value="6.364827763286963" />
+      <entry key="M2" value="8.17231003710866" />
+      <entry key="M5" value="9.7133067547346" />
+      <entry key="M10" value="10.327316242508797" />
+      <entry key="M15" value="10.544745969023902" />
+      <entry key="M30" value="10.768901355238834" />
+      <entry key="H1" value="10.883572811617904" />
+      <entry key="H2" value="10.95650166543034" />
+      <entry key="H4" value="11.893516461327227" />
+      <entry key="D1" value="39.66413128467116" />
+      <entry key="W1" value="62.66917763069524" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3LbsLYTkq7MW5GCSd4yZYFYzL5w" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.SEALD_Eplus_Gardenstyle.executor&quot;: &quot;Run&quot;,
+    &quot;Python.SEALD_load_results.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;pyconsole&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="PyConsoleOptionsProvider">
+    <option name="myCodeCompletionOption" value="Runtime" />
+  </component>
+  <component name="RunManager" selected="Python.SEALD_Eplus_Gardenstyle">
+    <configuration name="SEALD_Eplus_Gardenstyle" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="SALED Eplus Runs" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/SEALD_Eplus_Gardenstyle.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="SEALD_load_results" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="SALED Eplus Runs" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/SEALD_load_results.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.SEALD_Eplus_Gardenstyle" />
+        <item itemvalue="Python.SEALD_load_results" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-ebb3072d7bdf-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.11879.98" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f98250ae-4ab5-479b-a4e0-b272ffd7f036" name="Changes" comment="" />
+      <created>1793734048744</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1793734048744</updated>
+      <workItem from="1793734050202" duration="549000" />
+      <workItem from="1793820236277" duration="739000" />
+      <workItem from="1793827332951" duration="146000" />
+      <workItem from="1793828147704" duration="28000" />
+      <workItem from="1793828193199" duration="3722000" />
+      <workItem from="1794265106361" duration="198000" />
+      <workItem from="1794265336569" duration="2000" />
+      <workItem from="1794329459821" duration="498000" />
+      <workItem from="1794348729041" duration="767000" />
+      <workItem from="1794350146144" duration="47000" />
+      <workItem from="1794365646987" duration="126000" />
+      <workItem from="1794365783244" duration="1463000" />
+    </task>
+    <task id="LOCAL-00001" summary="run">
+      <option name="closed" value="true" />
+      <created>1793821798085</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1793821798085</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="run" />
+    <option name="LAST_COMMIT_MESSAGE" value="run" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/SEALED_Eplus_Runs$SEALD_Eplus_Gardenstyle.coverage" NAME="SEALD_Eplus_Gardenstyle Coverage Results" MODIFIED="1794365789634" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/SEALED_Eplus_Runs$SEALD_load_results.coverage" NAME="SEALD_load_results Coverage Results" MODIFIED="1793821758417" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/SEALD_Eplus_Gardenstyle_py$SEALD_load_results.coverage" NAME="SEALD_load_results Coverage Results" MODIFIED="1793732214423" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/SEALD_Eplus_Gardenstyle_py$SEALD_Eplus_Gardenstyle.coverage" NAME="SEALD_Eplus_Gardenstyle Coverage Results" MODIFIED="1793730314684" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>

@@ -1,15 +1,1 @@
-*.audit
-*.bnd
-*.dxf
-*.eio
-*.eso
-*.end
-*.err
-*.mdd
-*.mtd
-*.mtr
-*.rdd
-*.shd
-*.sql
-*.csv
-*.htm
+GardenStyle/*
