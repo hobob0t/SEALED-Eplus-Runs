@@ -138,21 +138,25 @@ def set_wall_consol_layer(model, R=None):
     return model
 
 
-def make_runs(idf_file,name=None,R_ceiling=None,halve_infiltration=False, ACH=None, R_wall=None):
+def generate_single_run(idf_file, name=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None):
     weather_file = find_epw_in_idf(idf_file)
     run_path = 'GardenStyle/{}/{}'.format(name,idf_file.stem)
     return prepare_idf(idf_file, weather_file,run_folder=run_path,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall)
 
-async def run_the_runs(name=None,R_ceiling=None,halve_infiltration=False, ACH=None, R_wall=None):
+def generate_batch_of_runs(name=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None):
     idf_files = sorted(Path("GardenStyle/UnmodifiedIDF").glob("*.idf"))
     if not idf_files:
         print("No .idf files found in the current directory.")
     else:
         jobs = []
         for file in idf_files:
-            jobs.append(make_runs(file,name=name,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall))
-        batch = await async_simulate_batch(jobs, max_concurrent=64)
-        print(f"Completed Baseline Models: {len(batch.succeeded)}/{len(batch)}")
+            jobs.append(generate_single_run(file, name=name, R_ceiling=R_ceiling, halve_infiltration=halve_infiltration,
+                                            ACH=ACH, R_wall=R_wall))
+        return jobs
+
+async def run_the_runs(jobs):
+    batch = await async_simulate_batch(jobs, max_concurrent=64)
+    print(f"Completed Baseline Models: {len(batch.succeeded)}/{len(batch)}")
     for i, result in enumerate(batch):
         print(f"  Job {i}: {'Success' if result.success else 'Failed'}")
 
@@ -186,6 +190,8 @@ if __name__ == "__main__":
         ("R38-HalfBEM-R11", 38, True, None, 11.0),
 
     ]
-
+    jobs = []
     for name, R_ceiling, halve_infiltration, ACH, R_wall in runs:
-        asyncio.run(run_the_runs(name=name,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall))
+        jobs.extend(generate_batch_of_runs(name=name,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall))
+
+    asyncio.run(run_the_runs(jobs))
