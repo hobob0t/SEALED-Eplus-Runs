@@ -9,8 +9,11 @@
   <component name="ChangeListManager">
     <list default="true" id="f98250ae-4ab5-479b-a4e0-b272ffd7f036" name="Changes" comment="run">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/SEALED Run Eplus.py" beforeDir="false" afterPath="$PROJECT_DIR$/SEALED Run Eplus.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/utils.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/load_csv_results.py" beforeDir="false" afterPath="$PROJECT_DIR$/load_csv_results.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/load_htm_results.py" beforeDir="false" afterPath="$PROJECT_DIR$/load_htm_results.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scratch.py" beforeDir="false" afterPath="$PROJECT_DIR$/scratch.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +23,7 @@
   <component name="CopilotPersistence">
     <persistenceIdMap>
       <entry key="_C:/Users/Fred/Box/SEALED-Eplus-Runs" value="3MFOorrRoInLTHIujOloyzGeGsg" />
+      <entry key="_D:/SEALD/SEALED-Eplus-Runs" value="3MJ05INQPIHvlPdFUYdgMW4IKQ0" />
     </persistenceIdMap>
   </component>
   <component name="EmbeddingIndexingInfo">
@@ -59,61 +63,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.1868868113266095E-67" />
-      <entry key="S2" value="1.8561040826148943E-17" />
-      <entry key="S5" value="2.029742430388211E-7" />
-      <entry key="S10" value="4.5053494630625216E-4" />
-      <entry key="S30" value="0.0818302863649701" />
-      <entry key="S60" value="0.45923765804086397" />
-      <entry key="M2" value="1.7869962493067473" />
-      <entry key="M5" value="5.679204086984088" />
-      <entry key="M10" value="10.582917985925576" />
-      <entry key="M15" value="14.359109809215454" />
-      <entry key="M30" value="22.319804295939754" />
-      <entry key="H1" value="30.592879585625475" />
-      <entry key="H2" value="37.049018509010956" />
-      <entry key="H4" value="41.88968902170062" />
-      <entry key="D1" value="72.8132891473355" />
-      <entry key="W1" value="97.28627141400378" />
+      <entry key="MS100" value="1.0000000058052285" />
+      <entry key="MS500" value="1.022530138616566" />
+      <entry key="S2" value="1.3874279654795858" />
+      <entry key="S5" value="1.684347029326903" />
+      <entry key="S10" value="1.8272526998003107" />
+      <entry key="S30" value="1.9387473583234254" />
+      <entry key="S60" value="1.9722711828476776" />
+      <entry key="M2" value="2.076077429825512" />
+      <entry key="M5" value="3.2583200635696756" />
+      <entry key="M10" value="6.787766426294261" />
+      <entry key="M15" value="10.475637060126525" />
+      <entry key="M30" value="19.388976364587332" />
+      <entry key="H1" value="29.515749168862403" />
+      <entry key="H2" value="37.86543146470824" />
+      <entry key="H4" value="44.05825808383378" />
+      <entry key="D1" value="76.27974443823626" />
+      <entry key="W1" value="101.18454588141294" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000066736" />
-      <entry key="S30" value="1.000191572204084" />
-      <entry key="S60" value="1.0155380601894235" />
-      <entry key="M2" value="1.1597623307712885" />
-      <entry key="M5" value="1.7090019961766094" />
-      <entry key="M10" value="2.2384939981923635" />
-      <entry key="M15" value="2.599450762733225" />
-      <entry key="M30" value="3.4011147687461105" />
-      <entry key="H1" value="4.288552080843198" />
-      <entry key="H2" value="4.998955418946096" />
-      <entry key="H4" value="5.4558520215393616" />
-      <entry key="D1" value="5.902504820325326" />
-      <entry key="W1" value="5.985894795075991" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="5.2443552174334255E-84" />
+      <entry key="S5" value="6.424609583048089E-34" />
+      <entry key="S10" value="3.476266082262018E-17" />
+      <entry key="S30" value="5.1443151406393425E-6" />
+      <entry key="S60" value="0.003234858651848406" />
+      <entry key="M2" value="0.08639070263465987" />
+      <entry key="M5" value="0.7648860679438904" />
+      <entry key="M10" value="1.8407958765405352" />
+      <entry key="M15" value="2.600427880323125" />
+      <entry key="M30" value="4.01740208217487" />
+      <entry key="H1" value="5.401774453008599" />
+      <entry key="H2" value="6.478973476810363" />
+      <entry key="H4" value="7.171253062352035" />
+      <entry key="D1" value="7.85105295466819" />
+      <entry key="W1" value="7.978437132855499" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.001953125" />
-      <entry key="MS500" value="0.2871745887492588" />
-      <entry key="S2" value="0.7320428479728127" />
-      <entry key="S5" value="0.8827031549020766" />
-      <entry key="S10" value="0.9399210179454907" />
-      <entry key="S30" value="1.0583287344308194" />
-      <entry key="S60" value="1.4578298413591024" />
-      <entry key="M2" value="2.930839949070158" />
-      <entry key="M5" value="7.372075319856698" />
-      <entry key="M10" value="12.807276517763883" />
-      <entry key="M15" value="16.94617285491304" />
-      <entry key="M30" value="25.711643319976954" />
-      <entry key="H1" value="34.875176037669824" />
-      <entry key="H2" value="42.044208989389816" />
-      <entry key="H4" value="47.34345415856878" />
-      <entry key="D1" value="78.71541041802277" />
-      <entry key="W1" value="103.27211021109464" />
+      <entry key="MS100" value="0.00304361497352704" />
+      <entry key="MS500" value="0.3339830367339699" />
+      <entry key="S2" value="1.125295220785941" />
+      <entry key="S5" value="1.5673687416264426" />
+      <entry key="S10" value="1.7663779956921746" />
+      <entry key="S30" value="1.9178883682632681" />
+      <entry key="S60" value="1.9649271335329845" />
+      <entry key="M2" value="2.1561974131665216" />
+      <entry key="M5" value="4.016547559597661" />
+      <entry key="M10" value="8.620095402554417" />
+      <entry key="M15" value="13.06717135863535" />
+      <entry key="M30" value="23.398229078473534" />
+      <entry key="H1" value="34.91139707117075" />
+      <entry key="H2" value="44.34049998163504" />
+      <entry key="H4" value="51.22728140892211" />
+      <entry key="D1" value="84.13037731997723" />
+      <entry key="W1" value="109.16292144407777" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -124,17 +128,20 @@
   <component name="ProjectSessionTemplates">
     <option name="panelTemplate">
       <template>
+        <option name="ensembleEnabled" value="true" />
+        <option name="ensembleTierId" value="balance" />
         <option name="modeId" value="Agent" />
         <option name="model">
           <model>
             <option name="modelType" value="builtin_id" />
-            <option name="modelValue" value="auto" />
+            <option name="modelValue" value="ensemble" />
           </model>
         </option>
         <option name="targetType" value="BACKGROUND" />
         <option name="worktreeMode" value="WORKSPACE" />
       </template>
     </option>
+    <option name="version" value="1" />
   </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -362,7 +369,7 @@
       <workItem from="1795026468181" duration="14000" />
       <workItem from="1795038594283" duration="34000" />
       <workItem from="1795039008355" duration="2285000" />
-      <workItem from="1795051292412" duration="1729000" />
+      <workItem from="1795051292412" duration="4159000" />
     </task>
     <task id="LOCAL-00001" summary="run">
       <option name="closed" value="true" />
@@ -380,7 +387,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795052516254</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="run">
+      <option name="closed" value="true" />
+      <created>1795053170584</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1795053170584</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -406,6 +421,7 @@
     <SUITE FILE_PATH="coverage/SEALED_Eplus_Runs$load_htm_results.coverage" NAME="load_htm_results Coverage Results" MODIFIED="1795051301643" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/SEALED_Eplus_Runs$SEALD_load_results.coverage" NAME="SEALD_load_results Coverage Results" MODIFIED="1794862184747" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/SEALD_Eplus_Gardenstyle_py$SEALD_load_results.coverage" NAME="SEALD_load_results Coverage Results" MODIFIED="1793732214423" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/SEALED_Eplus_Runs$SEALED_Run_Eplus.coverage" NAME="SEALED Run Eplus Coverage Results" MODIFIED="1795053385126" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/SEALD_Eplus_Gardenstyle_py$SEALD_Eplus_Gardenstyle.coverage" NAME="SEALD_Eplus_Gardenstyle Coverage Results" MODIFIED="1793730314684" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

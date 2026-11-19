@@ -1,8 +1,11 @@
 import os
 import re
+import logging
 from html import unescape
 import pandas as pd
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 
 def make_label(path):
@@ -39,7 +42,7 @@ def load_data_from_csv(label, file_path):
     return df
 
 def load_and_aggregate_columns(path):
-    print(path)
+    logger.info(path)
     df = pd.read_csv(path)
     column_categories = (
         "Air System Total Heating Energy",

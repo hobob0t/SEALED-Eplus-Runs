@@ -1,80 +1,76 @@
 # SEALD EnergyPlus Runs
 
-Python tools for preparing and batch-running the LRMF Garden Style prototype in multiple envelope and infiltration scenarios.
+Python tools for preparing and running EnergyPlus simulations for the LRMF Garden Style prototype under different envelope and infiltration scenarios.
 
 ## Project layout
 
-```
+```text
 SEALED-Eplus-Runs/
-├── SEALD_Eplus_Gardenstyle.py  # Prepare models and run all scenarios
-├── SEALD_load_results.py        # Aggregate time-series CSV results
-├── load_htm_results.py          # Summarize totals and loads from HTML tables
-├── utils.py                     # Find matching EPW files and IDF/EPW pairs
-├── scratch.py                   # idfkit experiment/scratch code
-├── dash.py                      # Reserved dashboard script (currently empty)
-├── Ceiling Materials Baseline.csv
+├── SEALED Run Eplus.py            # Prepare models and run simulation scenarios
+├── load_csv_results.py            # Aggregate EnergyPlus time-series CSV results
+├── load_htm_results.py            # Summarize results from EnergyPlus HTML tables
+├── utils.py                       # Resolve EPW weather files and IDF/EPW pairs
+├── scratch.py                     # idfkit experiments
+├── GardenStyle/
+│   ├── UnmodifiedIDF/
+│   │   ├── *.idf                  # Source models; not modified in place
+│   │   └── Weather/*.epw          # Referenced weather files
+│   └── <scenario>/<source IDF>/   # Simulation output directories
 ├── Summary results from CSV Time Series data.xlsx
-├── Summary results from HTML tables.xlsx
-└── GardenStyle/
-    ├── UnmodifiedIDF/
-    │   ├── *.idf                # 64 source models; never modified in place
-    │   └── Weather/*.epw        # 97 weather files
-    ├── Baseline/
-    ├── No Ceiling Insulation 10ACH50/
-    ├── R19 Ceiling 10ACH50/
-    ├── R38 Ceiling 5ACH50/
-    └── R38 Ceiling Half Infiltration/
+└── Summary results from HTML tables.xlsx
 ```
 
-Each run folder is named from its source IDF, for example `LRMF-Garden-Prototype_EX_1975_14`. `EX`/`NC` indicate existing/new construction, and the suffix is vintage plus climate zone.
+Each scenario output directory contains a subdirectory for each source IDF. The script copies the matching EPW file into that run directory and passes an in-memory modified model to idfkit; it does not overwrite the source IDF.
 
 ## Requirements
 
 - Python 3
 - `idfkit`
 - `pandas`
-- OpenPyXL support for writing Excel workbooks
-- EnergyPlus/ep-Launch available to `idfkit` (the project uses the local idfkit installation and EnergyPlus 23.1-era models)
+- `openpyxl` for writing Excel workbooks
+- An EnergyPlus installation supported by the local `idfkit` installation
 
 ## Running simulations
 
-From the project root:
+From the project root, run:
 
 ```powershell
-python SEALD_Eplus_Gardenstyle.py
+python "SEALED Run Eplus.py"
 ```
 
-The script finds all `.idf` files in `GardenStyle/UnmodifiedIDF`, resolves each comment-referenced EPW through `utils.find_epw_in_idf`, copies the EPW into the run folder, and creates an in-memory modified model without overwriting the source IDF. It adds timestep output variables for heating, cooling, coil, infiltration, predicted zone sensible load, and unmet setpoint time, then enables CSV output.
+The script finds IDF files in `GardenStyle/UnmodifiedIDF`, resolves the EPW filename referenced in each IDF's comments using `utils.find_epw_in_idf`, and creates jobs for each scenario defined in the script's `runs` list. Each model requests timestep reports for heating, cooling, coil energy, infiltration, sensible load, and unmet setpoint time, and enables CSV output. The combined job list is submitted to `idfkit.async_simulate_batch` with up to 64 simulations running concurrently. Progress and configuration messages are logged at INFO level.
 
-Runs are submitted with `idfkit.async_simulate_batch` using up to 64 concurrent jobs.
+### Scenario configuration
 
-### Scenarios
+Each entry in the `runs` list has this form:
 
-The `__main__` block runs five scenarios:
+```python
+(scenario_name, ceiling_R, halve_infiltration, fixed_ACH, wall_R)
+```
 
-| Scenario | Ceiling modification | Infiltration |
+R-values apply to the added ceiling or wall layer, not the full assembly. Use `None` to leave a construction unchanged; a ceiling R-value of `0` removes the added ceiling insulation. Infiltration changes apply only to `ZoneInfiltration:DesignFlowRate` objects whose zone name contains `Unit`. When `halve_infiltration` is true, the existing ACH is halved; a specified `fixed_ACH` is then applied afterward and determines the final value.
+
+The current script defines 17 scenarios:
+
+| Ceiling R | Infiltration setting | Wall R values |
 |---|---|---|
-| Baseline | No modification | Source model values |
-| No Ceiling Insulation 10ACH50 | Removes ceiling insulation layer | 0.5 ACH |
-| R19 Ceiling 10ACH50 | Replaces ceiling material with R-19-equivalent insulation | 0.5 ACH |
-| R38 Ceiling 5ACH50 | Replaces ceiling material with R-38-equivalent insulation | 0.25 ACH |
-| R38 Ceiling Half Infiltration | Replaces ceiling material with R-38-equivalent insulation | Halves ACH in zones containing `Unit` |
+| Unchanged | Unchanged | Unchanged |
+| 1.65 | 0.5 ACH | Unchanged, 2.26, 8, 11 |
+| 19 | 0.5 ACH | Unchanged, 2.26, 8, 11 |
+| 38 | 0.25 ACH | Unchanged, 2.26, 8, 11 |
+| 38 | Halve existing ACH | Unchanged, 2.26, 8, 11 |
 
-`set_ceiling_consol_layer` keeps the 0.1397 m ceiling thickness and calculates conductivity from R-value. `set_infiltration` changes only `ZoneInfiltration:DesignFlowRate` objects with an `Unit` zone name; fixed ACH and halved ACH can be selected independently.
+The baseline assemblies provide R3.4 at the wall (including R1.14 outside the added layer) and R2.1 at the ceiling (including R0.45 outside the added layer). The insulation helpers preserve the added layer's thickness and calculate its conductivity from the requested R-value.
 
 ## Loading results
 
 ### CSV time series
 
 ```powershell
-python SEALD_load_results.py
+python load_csv_results.py
 ```
 
-This searches the project for files named `eplus.csv`, parses the run folder into label, vintage, climate zone, and scenario, aggregates matching per-zone columns (excluding attic zones), and writes one row per run to:
-
-- `Summary results from CSV Time Series data.xlsx`
-
-It also converts zone sensible-load rate to a 600-second timestep energy estimate. Energy column unit conversion and J-to-kWh conversion lines are currently disabled in the script.
+This searches recursively for `eplus.csv` files, aggregates matching time-series columns while excluding attic columns, and writes one summary row per run to `Summary results from CSV Time Series data.xlsx`. It also computes a timestep energy estimate from the zone sensible-load rate using a 600-second interval. The script's J-to-kWh conversion example remains disabled.
 
 ### HTML tables
 
@@ -82,11 +78,9 @@ It also converts zone sensible-load rate to a 600-second timestep energy estimat
 python load_htm_results.py
 ```
 
-This walks all scenario directories, reads `eplusTable.htm` files through `idfkit.SimulationResult`, extracts site energy and heating/cooling totals, and writes:
-
-- `Summary results from HTML tables.xlsx`
+This processes scenario run directories containing `eplusTable.htm`, extracts site energy and heating/cooling totals, and writes `Summary results from HTML tables.xlsx`.
 
 ## Utilities
 
-- `utils.find_epw_in_idf(idf_path)` reads the weather filename from IDF comments and searches the IDF directory, sibling `Weather` directories, and parent `Weather` directories.
-- `utils.get_idf_epw_pairs(run_folder)` validates directories containing exactly one IDF and one EPW. It is available for rerunning prepared output folders, although no standalone rerun script is currently present.
+- `utils.find_epw_in_idf(idf_path)` reads the weather filename from IDF comments and searches the IDF directory and its parent `Weather` directories.
+- `utils.get_idf_epw_pairs(run_folder)` locates and validates IDF/EPW pairs under a run folder. It can support rerunning prepared output folders.

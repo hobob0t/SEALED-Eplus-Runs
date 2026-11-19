@@ -4,7 +4,9 @@ from multiprocessing import Pool
 import pandas as pd
 from pathlib import Path
 import re
+import logging
 
+logger = logging.getLogger(__name__)
 
 def make_label(path):
     p = Path(path)
@@ -29,9 +31,9 @@ for folder in Path("GardenStyle").iterdir():
 
 def process_results(sim_dir):
     if not (sim_dir / "eplusTable.htm").exists():
-        print(f"Skipping {sim_dir} because it does not contain an htm file.")
+        logger.info("Skipping %s because it does not contain an htm file.", sim_dir)
         return None
-    print(f"Processing {sim_dir}...")
+    logger.info("Processing %s...", sim_dir)
     result = HTMLResult.from_file(sim_dir / "eplusTable.htm")
     label,year,climatezone,scenario,ceiling,leakage,wall = make_label(sim_dir)
     site_energy = float(result.tablebyname("Site and Source Energy").rows[1][1])/3.412

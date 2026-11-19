@@ -1,3 +1,9 @@
+"""Prepare and run EnergyPlus simulations for the GardenStyle IDF models.
+
+Each run can vary ceiling insulation, wall insulation, and infiltration.
+The output folders are grouped by scenario name and then by source IDF name.
+"""
+
 from multiprocessing import Pool
 import shutil
 import os
@@ -7,12 +13,29 @@ import idfkit
 from idfkit.simulation import simulate
 import asyncio
 from idfkit.simulation import async_simulate_batch, SimulationJob
+import logging
+
+# Keep progress and model-configuration messages visible during long batches.
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+
+logger = logging.getLogger(__name__)
 
 
 def prepare_idf(idf_path, weather_path, run_folder=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None):
-    """Update an IDF, keep its EPW beside it, and return the output folder.
+    """Configure one model and package it as a simulation job.
+
+    The source IDF is loaded into memory and modified for this run; it is not
+    overwritten. The weather file is copied into the run directory so the job
+    has its input files together.
+
+    ``R_ceiling`` and ``R_wall`` set the added insulation layers. Infiltration
+    can either be halved or set to ``ACH`` for zones whose names contain
+    "Unit". If an insulation R-value is ``None``, that construction is left
+    unchanged.
     """
 
+    # Request timestep output for the energy, infiltration, and comfort metrics
+    # used by the downstream result-processing scripts.
     OUTPUT_VARIABLES = (
         "Air System Total Heating Energy",
         "Air System Total Cooling Energy",
@@ -32,9 +55,11 @@ def prepare_idf(idf_path, weather_path, run_folder=None, R_ceiling=None, halve_i
     run_folder = Path(run_folder) if run_folder else Path(idf_path.stem)
     run_folder.mkdir(parents=True, exist_ok=True)
 
+    # Add report requests and apply this scenario's building changes in memory.
     model = idfkit.load_idf(idf_path)
 
-    # Key Value "*" reports every air system and the requested zone load metrics.
+    # Key value "*" asks EnergyPlus to report each matching object, rather than
+    # limiting the request to a single named system or zone.
     for variable_name in OUTPUT_VARIABLES:
             model.add(
                 "Output:Variable",
@@ -43,111 +68,146 @@ def prepare_idf(idf_path, weather_path, run_folder=None, R_ceiling=None, halve_i
                 reporting_frequency="Timestep",
             )
 
-    # Set the timestamp format to ISO 8601 and report the timestamp at the beginning of the interval.
-    # TODO: idfkit handles this weird. Check again later
+    # Timestamp formatting is currently left at the IDF's default because
+    # idfkit's handling of this setting needs further investigation.
     # model.add("Outputcontrol:Timestamp", ISO_8601_Format="Yes", Timestamp_at_Beginning_of_Interval="Yes")
 
+    # Request the CSV time-series output consumed by load_csv_results.py.
     model.add('OutputControl:Files',output_csv='Yes')
 
-    # Set ceiling insulation
+    # Apply optional envelope and infiltration changes. Each helper returns
+    # the same modified model to keep the setup pipeline explicit.
     model = set_ceiling_consol_layer(model, R=R_ceiling)
-
-    # Set infiltration
     model = set_infiltration(model, halve=halve_infiltration, fixed_ach=ACH)
-
-    # Set wall insulation
     model = set_wall_consol_layer(model, R=R_wall)
 
-    # OPTIONAL: Save a separate modified IDF; leave the source IDF untouched.
-    # not needed if we use the SimulationJob with the correct output_dir set
+    # The simulation job receives the in-memory model, so a separate modified
+    # IDF file is not required. The original source file remains untouched.
     # output_idf_path = run_folder / idf_path.name
     # model.saveas(str(output_idf_path))
 
-    # Keep the matching weather file beside the modified model.
+    # Keep the weather input beside the run output. Avoid copying when the
+    # source and destination resolve to the same file.
     output_weather_path = run_folder / weather_path.name
     if weather_path.resolve() != output_weather_path.resolve():
         shutil.copy2(weather_path, output_weather_path)
 
+    # SimulationJob carries the in-memory model, weather input, and output
+    # destination to idfkit's batch simulator.
     return SimulationJob(model=model,weather=str(output_weather_path), output_dir=str(run_folder))
 
 
 def set_infiltration(model, halve=True, fixed_ach=None):
+    """Adjust infiltration for residential-unit zones in the model.
 
+    When both options are supplied, the fixed ACH is applied after halving and
+    therefore determines the final value.
+    """
     for infiltration in model["ZoneInfiltration:DesignFlowRate"]:
         zone_name = infiltration['zone_or_zonelist_or_space_or_spacelist_name']
+        # Restrict the scenario change to unit zones; shared and other zones
+        # retain their original infiltration settings.
         if "Unit" in zone_name:
-            print("Changing ACH for infiltration object in zone: ", zone_name)
+            logger.info("Changing ACH for infiltration object in zone: %s", zone_name)
             if halve:
                 infiltration.air_changes_per_hour = infiltration.air_changes_per_hour / 2
-                print("Infiltration ACH halved. New ACH: ", infiltration.air_changes_per_hour)
+                logger.info("Infiltration ACH halved. New ACH: %s", infiltration.air_changes_per_hour)
             if fixed_ach is not None:
                 infiltration.air_changes_per_hour = fixed_ach
-                print("Setting Infiltration ACH to fixed value. New ACH: ", infiltration.air_changes_per_hour)
+                logger.info("Setting Infiltration ACH to fixed value. New ACH: %s", infiltration.air_changes_per_hour)
 
     # Return isn't really necessary because it is passed by reference, but for consistency with the other functions, we will return the model.
     # You could also pass model.copy() to the function if you don't want to modify the original model.
     return model
 
 def set_ceiling_consol_layer(model, R=None):
+    """Set the ceiling's added insulation layer to the requested R-value.
+
+    R-values are supplied in the customary imperial units. The new material
+    uses the existing layer thickness and converts that R-value to SI
+    conductivity for EnergyPlus.
+    """
     if R is None:
-        print("R Value for CEILING was not provided. Returning the model without changes.")
+        # None means "do not change this construction"; zero is handled below
+        # as an explicit request to remove the added insulation layer.
+        logger.info("R Value for CEILING was not provided. Returning the model without changes.")
         return model
 
     if R == 0:
-        # If R is 0, we will remove the insulation layer from the ceiling construction.
-        print("R Value is 0. Removing insulation layer from the ceiling construction.")
+        # Restore the base ceiling assembly by replacing its outside layer and
+        # clearing the added-insulation layer slot.
+        logger.info("R Value is 0. Removing insulation layer from the ceiling construction.")
         model.idfobjects["Construction"]['Res_Ext_Ceiling']['Outside Layer'] = 'Drywall_1/2in'
         model.idfobjects["Construction"]['Res_Ext_Ceiling']['Layer 2'] = ''
         return model
 
-    thickness = 0.1397 # meters
-    conductivity = thickness/(R/5.678) # 5.678 is the conversion factor from Btu/(h·ft²·°F) to W/(m·K)
+    thickness = 0.1397 # meters; thickness of the ceiling layer being replaced
+    # 5.678 converts imperial R-value to SI R-value; EnergyPlus material
+    # conductivity is thickness divided by SI thermal resistance.
+    conductivity = thickness/(R/5.678)
     name = "R{}_Ceil_Consol_Layer".format(R)
-    # make new material based on the existing "Ceil_Consol_Layer" material, but with updated properties
+    # Use the calibrated properties of the original layer, changing its name
+    # and conductivity to represent the requested R-value.
     model.add('Material', name=name, roughness="Rough", conductivity=conductivity, thickness=thickness, density=41.9286, specific_heat=776.25126)
 
-    # Update the "Res_Ext_Ceiling" construction to use the new material.
+    # Point the ceiling construction at the new material wherever it currently
+    # references the baseline insulation layer.
     for field in model.idfobjects["Construction"]['Res_Ext_Ceiling'].fieldnames:
         if model.idfobjects["Construction"]['Res_Ext_Ceiling'][field] == 'ceil_consol_layer':
-            print("setting exterior ceiling construction field {} to {}".format(field,name))
-            print("calculated conductivity: ", conductivity)
+            logger.info("setting exterior ceiling construction field %s to %s", field, name)
+            logger.info("calculated conductivity: %s", conductivity)
             model.idfobjects["Construction"]['Res_Ext_Ceiling'][field] = name
-    print("Updated exterior ceiling construction.")
+            logger.info("Updated exterior ceiling construction.")
 
     return model
 
 def set_wall_consol_layer(model, R=None):
+    """Set the wall's added insulation layer to the requested R-value.
+
+    As with the ceiling helper, ``None`` leaves the model unchanged and the
+    material conductivity is calculated from the requested imperial R-value.
+    """
     if R is None:
-        print("R Value for WALL was not provided. Returning the model without changes.")
+        logger.info("R Value for WALL was not provided. Returning the model without changes.")
         return model
 
-    thickness = 0.0889 # meters
-    conductivity = thickness/(R/5.678) # 5.678 is the conversion factor from Btu/(h·ft²·°F) to W/(m·K)
+    thickness = 0.0889 # meters; thickness of the wall layer being replaced
+    # Convert the requested R-value to SI units before deriving conductivity.
+    conductivity = thickness/(R/5.678)
     name = "R{}_Wall_Consol_Layer".format(R)
-    # make new material based on the existing "Wall_Consol_Layer" material, but with updated properties
+    # Preserve the baseline wall layer's density and specific heat while
+    # creating a material with the requested thermal resistance.
     model.add('Material', name=name, roughness="Rough", conductivity=conductivity, thickness=thickness, density=120.801, specific_heat=1036.25775)
 
-    # Update the "Res_Ext_Wall" construction to use the new material.
+    # Replace the baseline insulation reference in the exterior-wall assembly.
     for field in model.idfobjects["Construction"]['Res_Ext_Wall'].fieldnames:
         if model.idfobjects["Construction"]['Res_Ext_Wall'][field] == 'wall_consol_layer':
-            print("setting exterior wall construction field {} to {}".format(field,name))
-            print("calculated conductivity: ", conductivity)
+            logger.info("setting exterior wall construction field %s to %s", field, name)
+            logger.info("calculated conductivity: %s", conductivity)
             model.idfobjects["Construction"]['Res_Ext_Wall'][field] = name
-    print("Updated exterior wall construction.")
+            logger.info("Updated exterior wall construction.")
 
     return model
 
 
 def generate_single_run(idf_file, name=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None):
+    """Build the simulation job for one source IDF and scenario."""
+    # The EPW filename is referenced in the IDF comments; the helper resolves
+    # that reference to the actual weather-file location.
     weather_file = find_epw_in_idf(idf_file)
+    # Separate each source model under the selected scenario's output folder.
     run_path = 'GardenStyle/{}/{}'.format(name,idf_file.stem)
     return prepare_idf(idf_file, weather_file,run_folder=run_path,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall)
 
 def generate_batch_of_runs(name=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None):
+    """Create one simulation job per source IDF for a single scenario."""
+    # Sorting makes the job list and subsequent result order reproducible.
     idf_files = sorted(Path("GardenStyle/UnmodifiedIDF").glob("*.idf"))
     if not idf_files:
-        print("No .idf files found in the current directory.")
+        logger.error("No .idf files found in the current directory.")
     else:
+        # Build jobs before running them; the caller combines jobs from each
+        # scenario and submits the full collection to the async simulator.
         jobs = []
         for file in idf_files:
             jobs.append(generate_single_run(file, name=name, R_ceiling=R_ceiling, halve_infiltration=halve_infiltration,
@@ -155,24 +215,31 @@ def generate_batch_of_runs(name=None, R_ceiling=None, halve_infiltration=False, 
         return jobs
 
 async def run_the_runs(jobs):
+    """Run all prepared jobs concurrently and log a per-job outcome summary."""
+    # The simulator controls execution concurrency; this function gathers the
+    # batch result after all submitted jobs have completed.
     batch = await async_simulate_batch(jobs, max_concurrent=64)
-    print(f"Completed Baseline Models: {len(batch.succeeded)}/{len(batch)}")
+    logger.info("Completed Baseline Models: %s/%s", len(batch.succeeded), len(batch))
     for i, result in enumerate(batch):
-        print(f"  Job {i}: {'Success' if result.success else 'Failed'}")
+        logger.info("  Job %s: %s", i, 'Success' if result.success else 'Failed')
 
 if __name__ == "__main__":
-    # uninsulated Wall assembly is R3.4. So just the consol layer is R2.26 (because the other layers are R1.14)
-    # uninsulated Ceiling assembly is R2.1. So just the consol layer is R1.65 (because the other layers are R0.45)
-    
+    # The baseline assemblies already provide R3.4 at the wall (R1.14 outside
+    # the console layer) and R2.1 at the ceiling (R0.45 outside the console
+    # layer). Scenario R-values below specify only the console layer.
 
-    # run tuple: (name, R_ceiling, halve_infiltration, ACH, R_wall)
+    # Each tuple defines one scenario:
+    # (scenario folder name, ceiling R-value, halve infiltration, fixed ACH,
+    # wall R-value). Use None to leave an insulation type unchanged.
     runs = [
+        # Baselines and ceiling/infiltration-only scenarios.
         ("CalBEM-CalBEM-CalBEM", None, False, None, None),
         ("R1.65-10ACH50-CalBEM", 1.65, False, 0.5, None),
         ("R19-10ACH50-CalBEM", 19, False, 0.5, None),
         ("R38-5ACH50-CalBEM", 38, False, 0.25, None),
         ("R38-HalfBEM-CalBEM", 38, True, None, None),
 
+        # Scenarios that also change wall insulation.
         ("R1.65-10ACH50-R2.26", 1.65, False, 0.5, 2.26),
         ("R1.65-10ACH50-R8", 1.65, False, 0.5, 8.0),
         ("R1.65-10ACH50-R11", 1.65, False, 0.5, 11.0),
@@ -191,7 +258,10 @@ if __name__ == "__main__":
 
     ]
     jobs = []
+    # Generate every scenario's jobs first so the simulator can run the
+    # combined batch with its configured concurrency limit.
     for name, R_ceiling, halve_infiltration, ACH, R_wall in runs:
         jobs.extend(generate_batch_of_runs(name=name,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall))
 
+    # asyncio drives idfkit's asynchronous batch simulation from this script.
     asyncio.run(run_the_runs(jobs))
