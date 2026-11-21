@@ -16,12 +16,12 @@ from idfkit.simulation import async_simulate_batch, SimulationJob
 import logging
 
 # Keep progress and model-configuration messages visible during long batches.
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logging.basicConfig(level=logging.DEBUG, format="%(asctime)s [%(levelname)s] %(message)s")
 
 logger = logging.getLogger(__name__)
 
 
-def prepare_idf(idf_path, weather_path, run_folder=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None):
+def prepare_idf(idf_path, weather_path, run_folder=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None,R_cork=None):
     """Configure one model and package it as a simulation job.
 
     The source IDF is loaded into memory and modified for this run; it is not
@@ -80,6 +80,7 @@ def prepare_idf(idf_path, weather_path, run_folder=None, R_ceiling=None, halve_i
     model = set_ceiling_consol_layer(model, R=R_ceiling)
     model = set_infiltration(model, halve=halve_infiltration, fixed_ach=ACH)
     model = set_wall_consol_layer(model, R=R_wall)
+    model = set_cork_wall_layer(model, R=R_cork)
 
     # The simulation job receives the in-memory model, so a separate modified
     # IDF file is not required. The original source file remains untouched.
@@ -120,6 +121,36 @@ def set_infiltration(model, halve=True, fixed_ach=None):
     # You could also pass model.copy() to the function if you don't want to modify the original model.
     return model
 
+def set_cork_wall_layer(model, R=None):
+    """Set the wall's cork insulation layer to the requested R-value.
+
+    As with the ceiling helper, ``None`` leaves the model unchanged and the
+    material conductivity is calculated from the requested imperial R-value.
+    """
+    if R is None:
+        logger.info("R Value for Cork Insulation was not provided. Returning the model without changes.")
+        return model
+
+    conductivity = 0.037655666 # W/m-K; conductivity of cork insulation layer
+    thickness = R*conductivity/5.678 # meters; thickness of the wall layer being replaced
+    name = "R{}_Wall_Cork_Layer".format(R)
+    # Preserve the baseline wall layer's density and specific heat while
+    # creating a material with the requested thermal resistance.
+    model.add('Material', name=name, roughness="Rough", conductivity=conductivity, thickness=thickness, density=252, specific_heat=974)
+
+    # get the existing construction
+    layers = model.idfobjects["Construction"]['Res_Ext_Wall'].fieldvalues
+    # insert cork at the second position (outside layer, the name is the first field)
+    layers.insert(1, name)
+    #delete the last element so the list length remains the same as before
+    layers.pop()
+    # update the construction with the new layers
+    for field, value in zip(model.idfobjects["Construction"]['Res_Ext_Wall'].fieldnames, layers):
+        model.idfobjects["Construction"]['Res_Ext_Wall'][field] = value
+        logger.info("Updated exterior wall construction field %s to %s", field, value)
+
+    return model
+
 def set_ceiling_consol_layer(model, R=None):
     """Set the ceiling's added insulation layer to the requested R-value.
 
@@ -131,14 +162,6 @@ def set_ceiling_consol_layer(model, R=None):
         # None means "do not change this construction"; zero is handled below
         # as an explicit request to remove the added insulation layer.
         logger.info("R Value for CEILING was not provided. Returning the model without changes.")
-        return model
-
-    if R == 0:
-        # Restore the base ceiling assembly by replacing its outside layer and
-        # clearing the added-insulation layer slot.
-        logger.info("R Value is 0. Removing insulation layer from the ceiling construction.")
-        model.idfobjects["Construction"]['Res_Ext_Ceiling']['Outside Layer'] = 'Drywall_1/2in'
-        model.idfobjects["Construction"]['Res_Ext_Ceiling']['Layer 2'] = ''
         return model
 
     thickness = 0.1397 # meters; thickness of the ceiling layer being replaced
@@ -190,16 +213,16 @@ def set_wall_consol_layer(model, R=None):
     return model
 
 
-def generate_single_run(idf_file, name=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None):
+def generate_single_run(idf_file, name=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None,R_cork=None):
     """Build the simulation job for one source IDF and scenario."""
     # The EPW filename is referenced in the IDF comments; the helper resolves
     # that reference to the actual weather-file location.
     weather_file = find_epw_in_idf(idf_file)
     # Separate each source model under the selected scenario's output folder.
     run_path = 'GardenStyle/{}/{}'.format(name,idf_file.stem)
-    return prepare_idf(idf_file, weather_file,run_folder=run_path,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall)
+    return prepare_idf(idf_file, weather_file,run_folder=run_path,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall,R_cork=R_cork)
 
-def generate_batch_of_runs(name=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None):
+def generate_batch_of_runs(name=None, R_ceiling=None, halve_infiltration=False, ACH=None, R_wall=None,R_cork=None):
     """Create one simulation job per source IDF for a single scenario."""
     # Sorting makes the job list and subsequent result order reproducible.
     idf_files = sorted(Path("GardenStyle/UnmodifiedIDF").glob("*.idf"))
@@ -211,7 +234,10 @@ def generate_batch_of_runs(name=None, R_ceiling=None, halve_infiltration=False, 
         jobs = []
         for file in idf_files:
             jobs.append(generate_single_run(file, name=name, R_ceiling=R_ceiling, halve_infiltration=halve_infiltration,
-                                            ACH=ACH, R_wall=R_wall))
+                                            ACH=ACH, R_wall=R_wall,R_cork=R_cork))
+
+            # If you want to limit the number of jobs for testing purposes, you can uncomment the following line:
+            # break
         return jobs
 
 async def run_the_runs(jobs):
@@ -230,38 +256,61 @@ if __name__ == "__main__":
 
     # Each tuple defines one scenario:
     # (scenario folder name, ceiling R-value, halve infiltration, fixed ACH,
-    # wall R-value). Use None to leave an insulation type unchanged.
+    # wall R-value, cork R-value). Use None to leave an insulation type unchanged.
     runs = [
         # Baselines and ceiling/infiltration-only scenarios.
-        ("CalBEM-CalBEM-CalBEM", None, False, None, None),
-        ("R1.65-10ACH50-CalBEM", 1.65, False, 0.5, None),
-        ("R19-10ACH50-CalBEM", 19, False, 0.5, None),
-        ("R38-5ACH50-CalBEM", 38, False, 0.25, None),
-        ("R38-HalfBEM-CalBEM", 38, True, None, None),
+        ("CalBEM-CalBEM-CalBEM-NoCork", None, False, None, None,None),
+        ("R1.65-10ACH50-CalBEM-NoCork", 1.65, False, 0.5, None,None),
+        ("R19-10ACH50-CalBEM-NoCork", 19, False, 0.5, None,None),
+        ("R38-5ACH50-CalBEM-NoCork", 38, False, 0.25, None,None),
+        ("R38-HalfBEM-CalBEM-NoCork", 38, True, None, None,None),
 
         # Scenarios that also change wall insulation.
-        ("R1.65-10ACH50-R2.26", 1.65, False, 0.5, 2.26),
-        ("R1.65-10ACH50-R8", 1.65, False, 0.5, 8.0),
-        ("R1.65-10ACH50-R11", 1.65, False, 0.5, 11.0),
+        ("R1.65-10ACH50-R2.26-NoCork", 1.65, False, 0.5, 2.26,None),
+        ("R1.65-10ACH50-R8-NoCork", 1.65, False, 0.5, 8.0,None),
+        ("R1.65-10ACH50-R11-NoCork", 1.65, False, 0.5, 11.0,None),
 
-        ("R19-10ACH50-R2.26", 19, False, 0.5, 2.26),
-        ("R19-10ACH50-R8", 19, False, 0.5, 8.0),
-        ("R19-10ACH50-R11", 19, False, 0.5, 11.0),
+        ("R19-10ACH50-R2.26-NoCork", 19, False, 0.5, 2.26,None),
+        ("R19-10ACH50-R8-NoCork", 19, False, 0.5, 8.0,None),
+        ("R19-10ACH50-R11-NoCork", 19, False, 0.5, 11.0,None),
 
-        ("R38-5ACH50-R2.26", 38, False, 0.25, 2.26),
-        ("R38-5ACH50-R8", 38, False, 0.25, 8.0),
-        ("R38-5ACH50-R11", 38, False, 0.25, 11.0),
+        ("R38-5ACH50-R2.26-NoCork", 38, False, 0.25, 2.26,None),
+        ("R38-5ACH50-R8-NoCork", 38, False, 0.25, 8.0,None),
+        ("R38-5ACH50-R11-NoCork", 38, False, 0.25, 11.0,None),
 
-        ("R38-HalfBEM-R2.26", 38, True, None, 2.26),
-        ("R38-HalfBEM-R8", 38, True, None, 8.0),
-        ("R38-HalfBEM-R11", 38, True, None, 11.0),
+        ("R38-HalfBEM-R2.26-NoCork", 38, True, None, 2.26,None),
+        ("R38-HalfBEM-R8-NoCork", 38, True, None, 8.0,None),
+        ("R38-HalfBEM-R11-NoCork", 38, True, None, 11.0,None),
+
+        # Scenarios that also change wall cork insulation.
+        ("CalBEM-CalBEM-CalBEM-Corked", None, False, None, None, 7.66),
+        ("R1.65-10ACH50-CalBEM-Corked", 1.65, False, 0.5, None, 7.66),
+        ("R19-10ACH50-CalBEM-Corked", 19, False, 0.5, None, 7.66),
+        ("R38-5ACH50-CalBEM-Corked", 38, False, 0.25, None, 7.66),
+        ("R38-HalfBEM-CalBEM-Corked", 38, True, None, None, 7.66),
+
+        ("R1.65-10ACH50-R2.26-Corked", 1.65, False, 0.5, 2.26, 7.66),
+        ("R1.65-10ACH50-R8-Corked", 1.65, False, 0.5, 8.0, 7.66),
+        ("R1.65-10ACH50-R11-Corked", 1.65, False, 0.5, 11.0, 7.66),
+
+        ("R19-10ACH50-R2.26-Corked", 19, False, 0.5, 2.26, 7.66),
+        ("R19-10ACH50-R8-Corked", 19, False, 0.5, 8.0, 7.66),
+        ("R19-10ACH50-R11-Corked", 19, False, 0.5, 11.0, 7.66),
+
+        ("R38-5ACH50-R2.26-Corked", 38, False, 0.25, 2.26, 7.66),
+        ("R38-5ACH50-R8-Corked", 38, False, 0.25, 8.0, 7.66),
+        ("R38-5ACH50-R11-Corked", 38, False, 0.25, 11.0, 7.66),
+
+        ("R38-HalfBEM-R2.26-Corked", 38, True, None, 2.26, 7.66),
+        ("R38-HalfBEM-R8-Corked", 38, True, None, 8.0, 7.66),
+        ("R38-HalfBEM-R11-Corked", 38, True, None, 11.0, 7.66),
 
     ]
     jobs = []
     # Generate every scenario's jobs first so the simulator can run the
     # combined batch with its configured concurrency limit.
-    for name, R_ceiling, halve_infiltration, ACH, R_wall in runs:
-        jobs.extend(generate_batch_of_runs(name=name,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall))
+    for name, R_ceiling, halve_infiltration, ACH, R_wall, R_cork in runs:
+        jobs.extend(generate_batch_of_runs(name=name,R_ceiling=R_ceiling,halve_infiltration=halve_infiltration, ACH=ACH, R_wall=R_wall, R_cork=R_cork))
 
     # asyncio drives idfkit's asynchronous batch simulation from this script.
     asyncio.run(run_the_runs(jobs))
